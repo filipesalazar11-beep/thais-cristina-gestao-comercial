@@ -240,6 +240,17 @@ $('saleItemsList').addEventListener('click',e=>{const b=e.target.closest('[data-
 $('saleDiscount').addEventListener('input',renderSaleDraft);
 
 
+async function findOrCreateProduct(item){
+  const {data:found,error:findError}=await db.from('produtos')
+    .select('id,descricao').ilike('descricao',item.name).limit(1).maybeSingle();
+  if(findError) throw new Error('Erro ao localizar produto "'+item.name+'": '+findError.message);
+  if(found) return found.id;
+  const {data:created,error:createError}=await db.from('produtos')
+    .insert({descricao:item.name,custo:item.cost,preco_venda:item.price,quantidade:0,ativo:true})
+    .select('id').single();
+  if(createError) throw new Error('Não foi possível cadastrar automaticamente o produto "'+item.name+'": '+createError.message);
+  return created.id;
+}
 async function finalizeSale(){
  const btn=$('finalizeSaleBtn'), err=$('saleSaveError');
  err.style.display='none';
@@ -251,25 +262,29 @@ async function finalizeSale(){
  const discount=Math.max(0,Number($('saleDiscount')?.value||0));
  if(discount>subtotal){err.textContent='O desconto não pode ser maior que o subtotal.';err.style.display='block';return;}
  const total=subtotal-discount;
- const cost=saleDraftItems.reduce((a,x)=>a+x.qty*x.cost,0);
- const paymentLabel=$('salePaymentMethod')?.value||'À vista';
- const condition=paymentLabel==='À vista'?'a_vista':(paymentLabel==='Pagamento parcial'?'parcial':'a_prazo');
- const status='concluida';
+ const conditionLabel=$('salePaymentMethod')?.value||'À vista';
+ const condition=conditionLabel==='À vista'?'a_vista':(conditionLabel==='Pagamento parcial'?'parcial':'a_prazo');
  const salePayload={
    cliente_id:customerId,
    data_venda:new Date().toISOString(),
    condicao_pagamento:condition,
-   status,
+   status:'concluida',
    subtotal,
    desconto:discount,
-   total
+   total,
+   observacoes:($('saleNotes')?.value||'').trim()||null
  };
  btn.disabled=true;btn.textContent='Salvando venda...';
+ let saleId=null;
  try{
    const {data:sale,error:saleError}=await db.from('vendas').insert(salePayload).select('id').single();
    if(saleError) throw new Error('Não foi possível salvar a venda: '+saleError.message);
-   const items=saleDraftItems.map(item=>({
-       venda_id:sale.id,
+   saleId=sale.id;
+   const productIds=[];
+   for(const item of saleDraftItems) productIds.push(await findOrCreateProduct(item));
+   const items=saleDraftItems.map((item,index)=>({
+     venda_id:saleId,
+     produto_id:productIds[index],
      descricao_produto:item.name,
      quantidade:item.qty,
      preco_unitario:item.price,
@@ -278,18 +293,19 @@ async function finalizeSale(){
      total:item.qty*item.price
    }));
    const {error:itemError}=await db.from('itens_venda').insert(items);
-   if(itemError){
-     // Roll back the parent sale to avoid leaving an incomplete sale record.
-     await db.from('vendas').delete().eq('id',sale.id);
-     throw new Error('A venda foi iniciada, mas os itens não puderam ser gravados. O registro principal foi revertido. Detalhe: '+itemError.message);
-   }
+   if(itemError) throw new Error('Não foi possível gravar os itens: '+itemError.message);
    alert('Venda registrada com sucesso!');
    saleDraftItems.length=0;
    $('saleDiscount').value='0';$('saleNotes').value='';
    renderSaleDraft();
+   await loadProducts();
    setStatus('Venda salva e sincronizada');
    showView('dashboard');
  }catch(ex){
+   if(saleId){
+     const {error:rollbackError}=await db.from('vendas').delete().eq('id',saleId);
+     if(rollbackError) console.error('Falha ao reverter venda incompleta:',rollbackError);
+   }
    err.textContent=ex.message||String(ex);err.style.display='block';
  }finally{
    btn.disabled=false;btn.textContent='Finalizar venda';
