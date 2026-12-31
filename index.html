@@ -252,8 +252,9 @@ async function finalizeSale(){
  if(discount>subtotal){err.textContent='O desconto não pode ser maior que o subtotal.';err.style.display='block';return;}
  const total=subtotal-discount;
  const cost=saleDraftItems.reduce((a,x)=>a+x.qty*x.cost,0);
- const condition=$('salePaymentMethod')?.value||'À vista';
- const status=condition==='À vista'?'pendente':(condition==='Pagamento parcial'?'parcial':'pendente');
+ const paymentLabel=$('salePaymentMethod')?.value||'À vista';
+ const condition=paymentLabel==='À vista'?'a_vista':(paymentLabel==='Pagamento parcial'?'parcial':'a_prazo');
+ const status=paymentLabel==='Pagamento parcial'?'parcial':'pendente';
  const salePayload={
    cliente_id:customerId,
    data_venda:new Date().toISOString(),
