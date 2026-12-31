@@ -261,8 +261,7 @@ async function finalizeSale(){
    status,
    subtotal,
    desconto:discount,
-   total,
-   observações:($('saleNotes')?.value||'').trim()||null
+   total
  };
  btn.disabled=true;btn.textContent='Salvando venda...';
  try{
