@@ -18,15 +18,47 @@
 </style></head>
 <body><div class="app">
 <header class="topbar"><div class="brand"><div class="brandmark">TC♡</div><div><div class="brandname">Thaís Cristina</div><div class="brandtag">COSMÉTICOS</div></div></div><div class="top-actions"><span class="sync-status" id="syncStatus">Conectando...</span><span style="font-size:12px">Gestão comercial</span><button class="btn secondary" id="logoutBtn" style="display:none">Sair</button><div class="avatar">TC</div></div></header>
-<div class="layout"><aside class="sidebar"><div class="nav-label">MENU PRINCIPAL</div><a class="nav active" data-view="dashboard"><span class="ico">⌂</span>Visão geral</a><a class="nav" data-view="sales"><span class="ico">▣</span>Vendas</a><a class="nav" data-view="products"><span class="ico">◇</span>Produtos e estoque</a><a class="nav" data-view="customers"><span class="ico">♙</span>Clientes</a><a class="nav" data-view="crm"><span class="ico">♡</span>Clientes para reativar</a><a class="nav" data-view="intelligence"><span class="ico">▤</span>Inteligência comercial</a><a class="nav" data-view="receivables"><span class="ico">◷</span>Contas a receber</a><a class="nav" data-view="finance"><span class="ico">＄</span>Financeiro</a><a class="nav" data-view="reports"><span class="ico">▥</span>Relatórios</a><div class="nav-label" style="margin-top:22px">SISTEMA</div><a class="nav" data-view="settings"><span class="ico">⚙</span>Configurações</a></aside>
+<div class="layout"><aside class="sidebar"><div class="nav-label">MENU PRINCIPAL</div><a class="nav active" data-view="dashboard"><span class="ico">⌂</span>Visão geral</a><a class="nav" data-view="sales"><span class="ico">▣</span>Vendas</a><a class="nav" data-view="customers"><span class="ico">♙</span>Clientes</a><a class="nav" data-view="crm"><span class="ico">♡</span>Clientes para reativar</a><a class="nav" data-view="intelligence"><span class="ico">▤</span>Inteligência comercial</a><a class="nav" data-view="receivables"><span class="ico">◷</span>Contas a receber</a><a class="nav" data-view="finance"><span class="ico">＄</span>Financeiro</a><a class="nav" data-view="reports"><span class="ico">▥</span>Relatórios</a><div class="nav-label" style="margin-top:22px">SISTEMA</div><a class="nav" data-view="settings"><span class="ico">⚙</span>Configurações</a></aside>
 <main class="main">
 <section class="view active" id="dashboard"><div class="welcome"><div><div class="eyebrow">PAINEL DE CONTROLE</div><h1>Olá, Thaís! ♡</h1><p>Acompanhe os principais números do seu negócio.</p></div><div class="date" id="today"></div></div>
 <div class="grid"><div class="metric"><div class="metric-top"><span>Vendas do mês</span><span class="metric-icon">▣</span></div><strong>R$ 0,00</strong><small>Faturamento registrado</small></div><div class="metric"><div class="metric-top"><span>Lucro bruto</span><span class="metric-icon">↗</span></div><strong>R$ 0,00</strong><small>Vendas menos custo dos produtos</small></div><div class="metric"><div class="metric-top"><span>A receber</span><span class="metric-icon">◷</span></div><strong>R$ 0,00</strong><small>Valores pendentes de clientes</small></div><div class="metric"><div class="metric-top"><span>Valor em estoque</span><span class="metric-icon">◇</span></div><strong>R$ 0,00</strong><small>Calculado pelo custo de aquisição</small></div></div>
 <div class="section-grid"><div class="panel"><div class="panel-head"><div><h2>Resumo de vendas</h2><div class="sub">Acompanhe o movimento comercial</div></div><span class="pill">Este mês</span></div><div class="empty"><div class="big">♡</div>As vendas registradas aparecerão aqui.</div></div><div class="panel"><div class="panel-head"><div><h2>Ações rápidas</h2><div class="sub">Atalhos para a rotina</div></div></div><div class="quick"><button data-go="sales"><b>▣</b>Registrar venda</button><button data-go="products"><b>◇</b>Cadastrar produto</button><button data-go="customers"><b>♙</b>Novo cliente</button><button data-go="receivables"><b>◷</b>Ver pendências</button></div></div></div>
 <div class="panel" style="margin-top:15px"><div class="panel-head"><div><h2>Relacionamento com clientes</h2><div class="sub">Acompanhe clientes que podem precisar de um novo contato</div></div><button class="btn secondary" data-go="crm">Ver clientes</button></div><div class="notice">O sistema identificará automaticamente clientes sem compras recentes, usando a data da última venda registrada.</div><div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="metric" style="min-height:95px"><div class="metric-top">30+ dias</div><strong>0</strong><small>Acompanhar</small></div><div class="metric" style="min-height:95px"><div class="metric-top">45+ dias</div><strong>0</strong><small>Atenção</small></div><div class="metric" style="min-height:95px"><div class="metric-top">60+ dias</div><strong>0</strong><small>Reativar</small></div></div></div>
 <div class="panel" style="margin-top:15px"><div class="panel-head"><div><h2>Últimas vendas</h2><div class="sub">Histórico recente de movimentações</div></div><button class="btn secondary" data-go="sales">Nova venda</button></div><div class="empty">Nenhuma venda registrada ainda.</div></div></section>
-<section class="view" id="sales"><div class="welcome"><div><div class="eyebrow">COMERCIAL</div><h1>Registrar venda</h1><p>Localize os produtos cadastrados digitando o nome ou código.</p></div></div><div class="panel"><div class="notice">Digite o nome do produto ou o código de barras. Os produtos cadastrados aparecerão para seleção. Não é necessário usar a câmera.</div><div class="field autocomplete-wrap"><label for="saleProductSearch">Produto</label><input id="saleProductSearch" autocomplete="off" placeholder="Comece a digitar o nome ou código do produto"><div id="saleProductSuggestions" class="autocomplete-list" role="listbox"></div><small id="saleProductHint" class="muted">Selecione um produto cadastrado para conferir preço e estoque.</small></div><div class="form-row" style="margin-top:18px"><div class="field autocomplete-wrap"><label for="saleCustomerSearch">Cliente</label><input id="saleCustomerSearch" autocomplete="off" placeholder="Digite as primeiras letras do nome"><div id="saleCustomerSuggestions" class="autocomplete-list" role="listbox"></div><select id="saleCustomerSelect" required style="display:none"><option value="">Selecione um cliente</option></select><small class="muted" id="saleCustomerHint">Os clientes cadastrados aparecerão enquanto você digita.</small></div><div class="field"><label>Forma de pagamento</label><select id="salePaymentMethod"><option>À vista</option><option>Pagamento parcial</option><option>A prazo</option></select></div></div><div id="scannerResult" class="sync-status" aria-live="polite"></div><div class="empty">Nenhum produto adicionado à venda.</div><button class="btn" disabled style="opacity:.5">Finalizar venda (aguardando produtos)</button></div></section>
-<section class="view" id="products"><div class="welcome"><div><div class="eyebrow">CATÁLOGO</div><h1>Produtos e estoque</h1><p>Cadastro único para padronizar vendas e controlar quantidades.</p></div><button class="btn" onclick="openProductModal()">+ Novo produto</button></div><div class="panel"><div class="notice">Cadastre manualmente nome, marca, variação, código de barras opcional, custo, preço e quantidade. O valor total do estoque será calculado pelo custo de aquisição.</div><div class="field"><label>Buscar produto, marca ou código de barras</label><input id="productSearch" placeholder="Digite o nome ou leia o código..." /></div><div id="productsList" class="record-list"><div class="empty"><div class="big">◇</div>Nenhum produto cadastrado.</div></div></div></section>
+<section class="view" id="sales"><div class="welcome"><div><div class="eyebrow">COMERCIAL</div><h1>Registrar venda</h1><p>Inclua vários produtos na mesma venda.</p></div></div>
+<div class="panel">
+<div class="notice">Informe cada produto manualmente. O sistema calcula o subtotal, o custo e o lucro dos itens adicionados.</div>
+<div class="form-row">
+<div class="field autocomplete-wrap"><label for="saleCustomerSearch">Cliente *</label><input id="saleCustomerSearch" autocomplete="off" placeholder="Digite as primeiras letras do nome"><div id="saleCustomerSuggestions" class="autocomplete-list" role="listbox"></div><select id="saleCustomerSelect" required style="display:none"><option value="">Selecione um cliente</option></select><small class="muted" id="saleCustomerHint">Selecione um cliente cadastrado.</small></div>
+<div class="field"><label for="salePaymentMethod">Forma de pagamento</label><select id="salePaymentMethod"><option>À vista</option><option>Pagamento parcial</option><option>A prazo</option></select></div>
+</div>
+<div class="divider" style="height:1px;background:var(--line);margin:12px 0 18px"></div>
+<h2 style="margin-bottom:12px">Itens da venda</h2>
+<div class="form-row">
+<div class="field"><label for="manualProductName">Nome do produto *</label><input id="manualProductName" list="knownProductNames" autocomplete="off" placeholder="Ex.: Egeo Bomb"></div>
+<div class="field"><label for="manualProductQty">Quantidade</label><input id="manualProductQty" type="number" min="1" step="1" value="1"></div>
+</div>
+<datalist id="knownProductNames"></datalist>
+<div class="form-row">
+<div class="field"><label for="manualProductCost">Custo unitário (R$)</label><input id="manualProductCost" type="number" min="0" step="0.01" placeholder="0,00"></div>
+<div class="field"><label for="manualProductPrice">Preço unitário (R$)</label><input id="manualProductPrice" type="number" min="0" step="0.01" placeholder="0,00"></div>
+</div>
+<button class="btn secondary" type="button" id="addSaleItemBtn">+ Adicionar produto à venda</button>
+<div id="saleItemsList" class="record-list"><div class="empty">Nenhum produto adicionado à venda.</div></div>
+<div class="form-row" style="margin-top:14px">
+<div class="field"><label for="saleDiscount">Desconto total (R$)</label><input id="saleDiscount" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label for="saleNotes">Observações</label><input id="saleNotes" placeholder="Observações da venda"></div>
+</div>
+<div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0">
+<div class="metric"><small>Subtotal</small><strong id="saleSubtotal">R$ 0,00</strong></div>
+<div class="metric"><small>Custo total</small><strong id="saleCostTotal">R$ 0,00</strong></div>
+<div class="metric"><small>Lucro estimado</small><strong id="saleProfitTotal">R$ 0,00</strong></div>
+</div>
+<div class="field"><label>Total da venda</label><strong id="saleGrandTotal">R$ 0,00</strong></div>
+<div class="notice">Esta primeira etapa organiza o lançamento e os cálculos na tela. A gravação definitiva será ligada às colunas reais de vendas, itens e pagamentos do Supabase após validar o esquema completo dessas tabelas.</div>
+<button class="btn" type="button" disabled style="opacity:.55">Finalizar venda — integração pendente</button>
+</div></section>
+<section class="view" id="products"><div class="welcome"><div><div class="eyebrow">CATÁLOGO DESATIVADO</div><h1>Produtos e estoque</h1><p>O controle de estoque foi retirado do fluxo de vendas.</p></div></div><div class="panel"><div class="notice">Os produtos serão informados diretamente em cada venda, sem necessidade de cadastro prévio.</div><div class="empty">Use a aba Vendas para lançar os produtos manualmente.</div></div><div id="productsList" style="display:none"></div><input id="productSearch" style="display:none"></section>
 <section class="view" id="customers"><div class="welcome"><div><div class="eyebrow">RELACIONAMENTO</div><h1>Clientes</h1><p>Cadastro e histórico de compras.</p></div><button class="btn" onclick="openCustomerModal()">+ Novo cliente</button></div><div class="panel"><div class="field"><label>Buscar cliente</label><input id="customerSearch" placeholder="Nome ou telefone..." /></div><div id="customersList" class="record-list"><div class="empty">Nenhum cliente cadastrado.</div></div></div></section>
 <section class="view" id="crm"><div class="welcome"><div><div class="eyebrow">RELACIONAMENTO • CRM</div><h1>Clientes para reativar ♡</h1><p>Identifique clientes que estão há algum tempo sem comprar e retome o contato.</p></div></div><div class="notice">Os alertas serão calculados automaticamente a partir da última venda de cada cliente. Os prazos abaixo são parâmetros iniciais e poderão ser ajustados nas configurações.</div><div class="grid"><div class="metric"><div class="metric-top">Acompanhar</div><strong>30 dias</strong><small>Primeiro lembrete</small></div><div class="metric"><div class="metric-top">Atenção</div><strong>45 dias</strong><small>Contato recomendado</small></div><div class="metric"><div class="metric-top">Reativar</div><strong>60 dias</strong><small>Priorizar relacionamento</small></div><div class="metric"><div class="metric-top">Prioridade alta</div><strong>90 dias</strong><small>Revisar oportunidade</small></div></div><div class="panel" style="margin-top:15px"><div class="panel-head"><div><h2>Lista de clientes</h2><div class="sub">A lista será preenchida conforme as vendas forem registradas.</div></div><span class="pill">Automático</span></div><div class="field"><label>Buscar cliente</label><input placeholder="Nome ou telefone..." /></div><div class="empty"><div class="big">♡</div>Nenhum cliente precisa de reativação neste momento.<br>Quando houver histórico de vendas, os alertas aparecerão aqui.</div></div><div class="panel" style="margin-top:15px"><h2>Como o CRM vai funcionar</h2><ul class="muted" style="font-size:12px;line-height:1.9;padding-left:19px"><li>A última compra será atualizada automaticamente após cada venda.</li><li>O telefone cadastrado permitirá abrir uma conversa no WhatsApp.</li><li>A Thaís poderá registrar a data e o resultado de cada contato.</li><li>O sistema permitirá marcar clientes que voltaram a comprar.</li></ul><div class="notice">As mensagens serão preparadas para revisão da Thaís. O sistema não enviará mensagens automaticamente.</div></div></section>
 <section class="view" id="intelligence"><div class="welcome"><div><div class="eyebrow">ANÁLISE DO NEGÓCIO</div><h1>Inteligência comercial</h1><p>Entenda quem mais compra, quem paga melhor e quais produtos têm mais saída.</p></div></div>
@@ -42,7 +74,7 @@
 <section class="view" id="reports"><div class="welcome"><div><div class="eyebrow">ANÁLISE</div><h1>Relatórios</h1><p>Indicadores para entender o desempenho do negócio.</p></div></div><div class="panel"><div class="empty">Os relatórios serão alimentados automaticamente pelas vendas, estoque e movimentações financeiras.</div></div></section>
 <section class="view" id="settings"><div class="welcome"><div><div class="eyebrow">PREFERÊNCIAS</div><h1>Configurações</h1><p>Dados da loja, acesso e parâmetros de operação.</p></div></div><div class="panel"><h2>Thaís Cristina Cosméticos</h2><p class="muted">Acesso por e-mail e senha, com dados sincronizados entre dispositivos via Supabase.</p><div class="notice">Sistema conectado ao Supabase. O acesso é restrito à conta autenticada da loja.</div><div class="sync-status" id="accountEmail"></div></div></section>
 </main></div>
-<nav class="mobile-nav"><a class="nav active" data-view="dashboard"><span class="ico">⌂</span>Início</a><a class="nav" data-view="sales"><span class="ico">▣</span>Vendas</a><a class="nav" data-view="products"><span class="ico">◇</span>Estoque</a><a class="nav" data-view="customers"><span class="ico">♙</span>Clientes</a><a class="nav" data-view="crm"><span class="ico">♡</span>Reativar</a><a class="nav" data-view="intelligence"><span class="ico">▤</span>Análise</a><a class="nav" data-view="finance"><span class="ico">＄</span>Financeiro</a></nav>
+<nav class="mobile-nav"><a class="nav active" data-view="dashboard"><span class="ico">⌂</span>Início</a><a class="nav" data-view="sales"><span class="ico">▣</span>Vendas</a><a class="nav" data-view="customers"><span class="ico">♙</span>Clientes</a><a class="nav" data-view="crm"><span class="ico">♡</span>Reativar</a><a class="nav" data-view="intelligence"><span class="ico">▤</span>Análise</a><a class="nav" data-view="finance"><span class="ico">＄</span>Financeiro</a></nav>
 </div>
 <div class="auth-overlay" id="authOverlay"><div class="auth-card"><div class="brandmark" style="margin-bottom:12px">TC♡</div><h2>Acesso à gestão</h2><p>Entre com o e-mail e a senha cadastrados para Thaís Cristina Cosméticos.</p><form id="loginForm"><div class="field"><label for="loginEmail">E-mail</label><input id="loginEmail" type="email" autocomplete="username" required></div><div class="field"><label for="loginPassword">Senha</label><input id="loginPassword" type="password" autocomplete="current-password" required></div><div class="auth-error" id="authError"></div><button class="btn" id="loginButton" type="submit" style="width:100%">Entrar</button></form></div></div>
 <div class="modal-overlay" id="recordModal"><div class="modal-card"><h2 id="modalTitle">Novo cadastro</h2><form id="recordForm"><div id="modalFields"></div><div class="auth-error" id="modalError"></div><div class="modal-actions"><button class="btn secondary" type="button" onclick="closeRecordModal()">Cancelar</button><button class="btn" id="saveRecordBtn" type="submit">Salvar</button></div></form></div></div>
@@ -130,7 +162,7 @@ function renderCustomers(){
 async function loadProducts(){
  const {data,error}=await db.from('produtos').select('id,codigo_barras,marca,descricao,variacao,custo,preco_venda,quantidade,ativo').eq('ativo',true).order('descricao');
  if(error){setStatus('Erro ao carregar produtos');console.error(error);return;}
- productsCache=data||[];renderProducts();
+ productsCache=data||[];renderProducts();refreshKnownProductNames();
 }
 function renderProducts(){
  const q=($('productSearch')?.value||'').toLowerCase();const rows=productsCache.filter(p=>(p.descricao+' '+(p.marca||'')+' '+(p.codigo_barras||'')).toLowerCase().includes(q));
@@ -179,19 +211,34 @@ $('saleCustomerSuggestions').addEventListener('click',e=>{
  $('saleCustomerSelect').value=String(customer.id);$('saleCustomerSearch').value=customer.nome;
  $('saleCustomerSuggestions').classList.remove('open');$('saleCustomerHint').textContent=customer.telefone?`Cliente selecionado · ${customer.telefone}`:'Cliente selecionado.';
 });
-$('saleProductSearch').addEventListener('input',renderProductSuggestions);
-$('saleProductSearch').addEventListener('focus',renderProductSuggestions);
-$('saleProductSuggestions').addEventListener('click',e=>{
- const option=e.target.closest('[data-pick-product]');if(!option)return;
- const product=productsCache.find(p=>String(p.id)===option.dataset.pickProduct);if(!product)return;
- $('saleProductSearch').value=product.descricao+(product.variacao?' · '+product.variacao:'');
- $('saleProductSuggestions').classList.remove('open');
- $('saleProductHint').textContent=`Produto localizado · ${money(product.preco_venda)} · Estoque disponível: ${Number(product.quantidade)}.`;
-});
+
 document.addEventListener('click',e=>{
  if(!e.target.closest('#saleCustomerSearch')&&!e.target.closest('#saleCustomerSuggestions'))$('saleCustomerSuggestions')?.classList.remove('open');
- if(!e.target.closest('#saleProductSearch')&&!e.target.closest('#saleProductSuggestions'))$('saleProductSuggestions')?.classList.remove('open');
 });
+
+const saleDraftItems=[];
+function refreshKnownProductNames(){
+ const names=[...new Set(productsCache.map(p=>String(p.descricao||'').trim()).filter(Boolean))];
+ const dl=$('knownProductNames'); if(dl) dl.innerHTML=names.map(n=>`<option value="${esc(n)}"></option>`).join('');
+}
+function renderSaleDraft(){
+ const list=$('saleItemsList'); if(!list)return;
+ list.innerHTML=saleDraftItems.length?saleDraftItems.map((it,i)=>`<div class="record-card"><div><strong>${esc(it.name)} · ${it.qty} un.</strong><small>Custo: ${money(it.cost)} cada · Venda: ${money(it.price)} cada · Total: ${money(it.qty*it.price)} · Lucro: ${money(it.qty*(it.price-it.cost))}</small></div><div class="record-actions"><button type="button" data-remove-sale-item="${i}">Remover</button></div></div>`).join(''):'<div class="empty">Nenhum produto adicionado à venda.</div>';
+ const subtotal=saleDraftItems.reduce((a,x)=>a+x.qty*x.price,0);
+ const costs=saleDraftItems.reduce((a,x)=>a+x.qty*x.cost,0);
+ const discount=Math.max(0,Number($('saleDiscount')?.value||0));
+ $('saleSubtotal').textContent=money(subtotal);$('saleCostTotal').textContent=money(costs);
+ $('saleGrandTotal').textContent=money(Math.max(0,subtotal-discount));
+ $('saleProfitTotal').textContent=money(subtotal-discount-costs);
+}
+$('addSaleItemBtn').addEventListener('click',()=>{
+ const name=$('manualProductName').value.trim(),qty=Number($('manualProductQty').value||0),cost=Number($('manualProductCost').value||0),price=Number($('manualProductPrice').value||0);
+ if(!name||qty<=0||cost<0||price<0){alert('Informe o nome, quantidade, custo e preço de venda válidos.');return;}
+ saleDraftItems.push({name,qty,cost,price});$('manualProductName').value='';$('manualProductQty').value='1';$('manualProductCost').value='';$('manualProductPrice').value='';renderSaleDraft();
+});
+$('saleItemsList').addEventListener('click',e=>{const b=e.target.closest('[data-remove-sale-item]');if(!b)return;saleDraftItems.splice(Number(b.dataset.removeSaleItem),1);renderSaleDraft();});
+$('saleDiscount').addEventListener('input',renderSaleDraft);
+
 startApp();
 </script>
 </body></html>
