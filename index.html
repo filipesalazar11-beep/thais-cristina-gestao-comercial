@@ -23,7 +23,7 @@
 <div class="section-grid"><div class="panel"><div class="panel-head"><div><h2>Resumo de vendas</h2><div class="sub">Acompanhe o movimento comercial</div></div><span class="pill">Este mês</span></div><div class="empty"><div class="big">♡</div>As vendas registradas aparecerão aqui.</div></div><div class="panel"><div class="panel-head"><div><h2>Ações rápidas</h2><div class="sub">Atalhos para a rotina</div></div></div><div class="quick"><button data-go="sales"><b>▣</b>Registrar venda</button><button data-go="products"><b>◇</b>Cadastrar produto</button><button data-go="customers"><b>♙</b>Novo cliente</button><button data-go="receivables"><b>◷</b>Ver pendências</button></div></div></div>
 <div class="panel" style="margin-top:15px"><div class="panel-head"><div><h2>Relacionamento com clientes</h2><div class="sub">Acompanhe clientes que podem precisar de um novo contato</div></div><button class="btn secondary" data-go="crm">Ver clientes</button></div><div class="notice">O sistema identificará automaticamente clientes sem compras recentes, usando a data da última venda registrada.</div><div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="metric" style="min-height:95px"><div class="metric-top">30+ dias</div><strong>0</strong><small>Acompanhar</small></div><div class="metric" style="min-height:95px"><div class="metric-top">45+ dias</div><strong>0</strong><small>Atenção</small></div><div class="metric" style="min-height:95px"><div class="metric-top">60+ dias</div><strong>0</strong><small>Reativar</small></div></div></div>
 <div class="panel" style="margin-top:15px"><div class="panel-head"><div><h2>Últimas vendas</h2><div class="sub">Histórico recente de movimentações</div></div><button class="btn secondary" data-go="sales">Nova venda</button></div><div class="empty">Nenhuma venda registrada ainda.</div></div></section>
-<section class="view" id="sales"><div class="welcome"><div><div class="eyebrow">COMERCIAL</div><h1>Registrar venda</h1><p>Localize os produtos pelo código de barras cadastrado.</p></div></div><div class="panel"><div class="notice">A leitura pela câmera será habilitada na etapa de integração. Os produtos vendidos deverão ser selecionados do cadastro, evitando nomes digitados de formas diferentes.</div><div class="scanner-box"><div class="camera">▥</div><h2>Identificar produto</h2><p class="muted">Use o leitor de código de barras para localizar um produto cadastrado.</p><button class="btn" onclick="alert('O leitor será conectado na próxima etapa, após configurarmos o cadastro de produtos e os códigos de barras.')">Abrir leitor da câmera</button></div><div class="form-row" style="margin-top:18px"><div class="field"><label>Cliente</label><select><option>Selecione um cliente</option></select></div><div class="field"><label>Forma de pagamento</label><select><option>À vista</option><option>Pagamento parcial</option><option>A prazo</option></select></div></div><div class="empty">Nenhum produto adicionado à venda.</div><button class="btn" disabled style="opacity:.5">Finalizar venda (aguardando produtos)</button></div></section>
+<section class="view" id="sales"><div class="welcome"><div><div class="eyebrow">COMERCIAL</div><h1>Registrar venda</h1><p>Localize os produtos pelo código de barras cadastrado.</p></div></div><div class="panel"><div class="notice">Aponte a câmera para o código de barras de um produto já cadastrado. O leitor localizará o cadastro pelo código exato.</div><div class="scanner-box"><div class="camera">▥</div><h2>Identificar produto</h2><p class="muted" id="scannerMessage">Abra a câmera para ler o código de barras ou informe o código manualmente.</p><button class="btn" id="openScannerBtn" type="button">Abrir leitor da câmera</button><div class="form-row" style="margin-top:14px"><div class="field"><label for="manualBarcode">Código de barras (alternativa)</label><input id="manualBarcode" inputmode="numeric" autocomplete="off" placeholder="Digite ou cole o código"></div><button class="btn secondary" id="findBarcodeBtn" type="button" style="align-self:end">Localizar produto</button></div><div id="scannerResult" class="sync-status" aria-live="polite"></div></div><div class="form-row" style="margin-top:18px"><div class="field"><label>Cliente</label><select><option>Selecione um cliente</option></select></div><div class="field"><label>Forma de pagamento</label><select><option>À vista</option><option>Pagamento parcial</option><option>A prazo</option></select></div></div><div class="empty">Nenhum produto adicionado à venda.</div><button class="btn" disabled style="opacity:.5">Finalizar venda (aguardando produtos)</button></div></section>
 <section class="view" id="products"><div class="welcome"><div><div class="eyebrow">CATÁLOGO</div><h1>Produtos e estoque</h1><p>Cadastro único para padronizar vendas e controlar quantidades.</p></div><button class="btn" onclick="openProductModal()">+ Novo produto</button></div><div class="panel"><div class="notice">Cada produto terá código de barras único, marca, descrição, variação, custo, preço de venda, quantidade e foto. O valor total do estoque será calculado pelo custo de aquisição.</div><div class="field"><label>Buscar produto ou código de barras</label><input id="productSearch" placeholder="Digite o nome ou leia o código..." /></div><div id="productsList" class="record-list"><div class="empty"><div class="big">◇</div>Nenhum produto cadastrado.</div></div></div></section>
 <section class="view" id="customers"><div class="welcome"><div><div class="eyebrow">RELACIONAMENTO</div><h1>Clientes</h1><p>Cadastro e histórico de compras.</p></div><button class="btn" onclick="openCustomerModal()">+ Novo cliente</button></div><div class="panel"><div class="field"><label>Buscar cliente</label><input id="customerSearch" placeholder="Nome ou telefone..." /></div><div id="customersList" class="record-list"><div class="empty">Nenhum cliente cadastrado.</div></div></div></section>
 <section class="view" id="crm"><div class="welcome"><div><div class="eyebrow">RELACIONAMENTO • CRM</div><h1>Clientes para reativar ♡</h1><p>Identifique clientes que estão há algum tempo sem comprar e retome o contato.</p></div></div><div class="notice">Os alertas serão calculados automaticamente a partir da última venda de cada cliente. Os prazos abaixo são parâmetros iniciais e poderão ser ajustados nas configurações.</div><div class="grid"><div class="metric"><div class="metric-top">Acompanhar</div><strong>30 dias</strong><small>Primeiro lembrete</small></div><div class="metric"><div class="metric-top">Atenção</div><strong>45 dias</strong><small>Contato recomendado</small></div><div class="metric"><div class="metric-top">Reativar</div><strong>60 dias</strong><small>Priorizar relacionamento</small></div><div class="metric"><div class="metric-top">Prioridade alta</div><strong>90 dias</strong><small>Revisar oportunidade</small></div></div><div class="panel" style="margin-top:15px"><div class="panel-head"><div><h2>Lista de clientes</h2><div class="sub">A lista será preenchida conforme as vendas forem registradas.</div></div><span class="pill">Automático</span></div><div class="field"><label>Buscar cliente</label><input placeholder="Nome ou telefone..." /></div><div class="empty"><div class="big">♡</div>Nenhum cliente precisa de reativação neste momento.<br>Quando houver histórico de vendas, os alertas aparecerão aqui.</div></div><div class="panel" style="margin-top:15px"><h2>Como o CRM vai funcionar</h2><ul class="muted" style="font-size:12px;line-height:1.9;padding-left:19px"><li>A última compra será atualizada automaticamente após cada venda.</li><li>O telefone cadastrado permitirá abrir uma conversa no WhatsApp.</li><li>A Thaís poderá registrar a data e o resultado de cada contato.</li><li>O sistema permitirá marcar clientes que voltaram a comprar.</li></ul><div class="notice">As mensagens serão preparadas para revisão da Thaís. O sistema não enviará mensagens automaticamente.</div></div></section>
@@ -44,6 +44,7 @@
 </div>
 <div class="auth-overlay" id="authOverlay"><div class="auth-card"><div class="brandmark" style="margin-bottom:12px">TC♡</div><h2>Acesso à gestão</h2><p>Entre com o e-mail e a senha cadastrados para Thaís Cristina Cosméticos.</p><form id="loginForm"><div class="field"><label for="loginEmail">E-mail</label><input id="loginEmail" type="email" autocomplete="username" required></div><div class="field"><label for="loginPassword">Senha</label><input id="loginPassword" type="password" autocomplete="current-password" required></div><div class="auth-error" id="authError"></div><button class="btn" id="loginButton" type="submit" style="width:100%">Entrar</button></form></div></div>
 <div class="modal-overlay" id="recordModal"><div class="modal-card"><h2 id="modalTitle">Novo cadastro</h2><form id="recordForm"><div id="modalFields"></div><div class="auth-error" id="modalError"></div><div class="modal-actions"><button class="btn secondary" type="button" onclick="closeRecordModal()">Cancelar</button><button class="btn" id="saveRecordBtn" type="submit">Salvar</button></div></form></div></div>
+<div id="barcodeScannerModal" class="auth-overlay" style="display:none;z-index:1000"><div class="auth-card" style="width:min(560px,96vw)"><div class="panel-head"><h2>Leitor de código de barras</h2><button class="btn secondary" id="closeScannerBtn" type="button">Fechar</button></div><p class="muted">Centralize o código de barras na imagem. A câmera traseira será utilizada quando disponível.</p><video id="barcodeVideo" playsinline muted autoplay style="display:block;width:100%;max-height:55vh;object-fit:contain;background:#111;border-radius:14px"></video><p id="cameraStatus" class="sync-status" aria-live="polite">Aguardando câmera...</p></div></div>
 <script>
 const labels={dashboard:'Visão geral',sales:'Vendas',products:'Produtos e estoque',customers:'Clientes',crm:'Clientes para reativar',receivables:'Contas a receber',finance:'Financeiro',reports:'Relatórios',settings:'Configurações',intelligence:'Inteligência comercial'};
 function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('[data-view]').forEach(n=>n.classList.toggle('active',n.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'});}
@@ -144,6 +145,89 @@ $('productsList').addEventListener('click',async e=>{
  if(edit){const r=productsCache.find(x=>x.id===edit.dataset.editProduct);if(r)openModal('product',r);}
  if(del){const r=productsCache.find(x=>x.id===del.dataset.deleteProduct);if(r&&confirm(`Excluir o produto ${r.descricao}?`)){const {error}=await db.from('produtos').update({ativo:false}).eq('id',r.id);if(error){alert('Não foi possível inativar: '+error.message);return;}await loadProducts();}}
 });
+
+// Leitor de código de barras: câmera traseira + BarcodeDetector nativo.
+let scannerStream=null, scannerTimer=null, scannerActive=false, barcodeDetector=null, zxingControls=null, lastDetectedCode='', lastDetectedAt=0;
+function stopBarcodeScanner(){
+ scannerActive=false;
+ if(scannerTimer){clearTimeout(scannerTimer);scannerTimer=null;}
+ if(zxingControls){try{zxingControls.stop();}catch(e){}zxingControls=null;}
+ if(scannerStream){scannerStream.getTracks().forEach(track=>track.stop());scannerStream=null;}
+ const video=$('barcodeVideo');if(video){video.pause();video.srcObject=null;}
+ $('barcodeScannerModal').style.display='none';
+}
+function showBarcodeResult(message,isError=false){
+ $('scannerResult').textContent=message;
+ $('scannerResult').style.color=isError?'#b42318':'#287a54';
+}
+function findProductByBarcode(code){
+ const normalized=String(code||'').trim();
+ if(!normalized){showBarcodeResult('Informe um código de barras.',true);return;}
+ const product=productsCache.find(p=>String(p.codigo_barras||'').trim()===normalized);
+ if(!product){showBarcodeResult(`Nenhum produto ativo foi encontrado com o código ${normalized}. Confira o cadastro em Produtos e estoque.`,true);$('scannerMessage').textContent='Código lido, mas não localizado no cadastro.';return;}
+ if(Number(product.quantidade||0)<=0){showBarcodeResult(`${product.descricao} foi localizado, mas está sem estoque.`,true);return;}
+ $('manualBarcode').value=normalized;
+ $('scannerMessage').textContent=`Produto localizado: ${product.descricao}${product.variacao?' · '+product.variacao:''}.`;
+ showBarcodeResult(`Encontrado: ${product.descricao} · ${money(product.preco_venda)} · Estoque: ${product.quantidade}. O cadastro foi identificado corretamente.`);
+ stopBarcodeScanner();
+}
+async function scanBarcodeFrame(){
+ if(!scannerActive||!barcodeDetector)return;
+ const video=$('barcodeVideo');
+ if(video.readyState>=2){
+  try{
+   const codes=await barcodeDetector.detect(video);
+   if(codes.length){
+    const code=String(codes[0].rawValue||'').trim(),now=Date.now();
+    if(code&&(code!==lastDetectedCode||now-lastDetectedAt>1800)){
+     lastDetectedCode=code;lastDetectedAt=now;findProductByBarcode(code);return;
+    }
+   }
+  }catch(err){$('cameraStatus').textContent='Não foi possível interpretar a imagem. Ajuste a posição do código.';}
+ }
+ if(scannerActive)scannerTimer=setTimeout(scanBarcodeFrame,180);
+}
+async function openBarcodeScanner(){
+ if(!currentUser){showBarcodeResult('Entre no sistema antes de utilizar o leitor.',true);return;}
+ if(!navigator.mediaDevices?.getUserMedia){showBarcodeResult('Este navegador não oferece acesso à câmera. Informe o código manualmente.',true);return;}
+ try{
+  $('barcodeScannerModal').style.display='flex';
+  $('cameraStatus').textContent='Solicitando acesso à câmera...';
+  const video=$('barcodeVideo');
+  if('BarcodeDetector' in window){
+   const supported=await BarcodeDetector.getSupportedFormats();
+   const wanted=['ean_13','ean_8','upc_a','upc_e','code_128','code_39','itf','qr_code'];
+   const formats=wanted.filter(f=>supported.includes(f));
+   if(formats.length){
+    barcodeDetector=new BarcodeDetector({formats});
+    scannerStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}});
+    video.srcObject=scannerStream;await video.play();
+    scannerActive=true;lastDetectedCode='';lastDetectedAt=0;
+    $('cameraStatus').textContent='Câmera ativa. Aponte para o código de barras.';
+    scanBarcodeFrame();return;
+   }
+  }
+  // Compatibilidade: usa ZXing quando o navegador não oferece BarcodeDetector.
+  $('cameraStatus').textContent='Preparando leitor compatível...';
+  const ZXing=await import('https://cdn.jsdelivr.net/npm/@zxing/browser@0.1.5/+esm');
+  const reader=new ZXing.BrowserMultiFormatReader();
+  scannerActive=true;lastDetectedCode='';lastDetectedAt=0;
+  zxingControls=await reader.decodeFromVideoDevice(undefined,video,(result,error,controls)=>{
+   if(result&&scannerActive){findProductByBarcode(result.getText());}
+  });
+  $('cameraStatus').textContent='Câmera ativa. Aponte para o código de barras.';
+ }catch(err){
+  stopBarcodeScanner();
+  const msg=err?.name==='NotAllowedError'?'Permissão da câmera negada. Autorize a câmera nas configurações do navegador.':err?.name==='NotFoundError'?'Nenhuma câmera foi encontrada neste dispositivo.':`Não foi possível iniciar o leitor: ${err.message||'erro desconhecido'}. Você também pode informar o código manualmente.`;
+  showBarcodeResult(msg,true);
+ }
+}
+$('openScannerBtn').addEventListener('click',openBarcodeScanner);
+$('closeScannerBtn').addEventListener('click',stopBarcodeScanner);
+$('barcodeScannerModal').addEventListener('click',e=>{if(e.target===$('barcodeScannerModal'))stopBarcodeScanner();});
+$('findBarcodeBtn').addEventListener('click',()=>findProductByBarcode($('manualBarcode').value));
+$('manualBarcode').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();findProductByBarcode(e.currentTarget.value);}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&scannerActive)stopBarcodeScanner();});
 startApp();
 </script>
 </body></html>
