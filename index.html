@@ -55,7 +55,7 @@
 <div class="metric"><small>Lucro estimado</small><strong id="saleProfitTotal">R$ 0,00</strong></div>
 </div>
 <div class="field"><label>Total da venda</label><strong id="saleGrandTotal">R$ 0,00</strong></div>
-<div class="notice">Esta primeira etapa organiza o lançamento e os cálculos na tela. A gravação definitiva será ligada às colunas reais de vendas, itens e pagamentos do Supabase após validar o esquema completo dessas tabelas.</div>
+<div class="notice">A venda será registrada no Supabase com os itens informados acima.</div>
 <button class="btn" type="button" id="finalizeSaleBtn">Finalizar venda</button><div class="auth-error" id="saleSaveError"></div>
 </div></section>
 <section class="view" id="products"><div class="welcome"><div><div class="eyebrow">CATÁLOGO DESATIVADO</div><h1>Produtos e estoque</h1><p>O controle de estoque foi retirado do fluxo de vendas.</p></div></div><div class="panel"><div class="notice">Os produtos serão informados diretamente em cada venda, sem necessidade de cadastro prévio.</div><div class="empty">Use a aba Vendas para lançar os produtos manualmente.</div></div><div id="productsList" style="display:none"></div><input id="productSearch" style="display:none"></section>
@@ -255,7 +255,6 @@ async function finalizeSale(){
  const condition=$('salePaymentMethod')?.value||'À vista';
  const status=condition==='À vista'?'pendente':(condition==='Pagamento parcial'?'parcial':'pendente');
  const salePayload={
-   id_do_proprietario:currentUser.id,
    cliente_id:customerId,
    data_venda:new Date().toISOString(),
    condicao_pagamento:condition,
@@ -270,8 +269,7 @@ async function finalizeSale(){
    const {data:sale,error:saleError}=await db.from('vendas').insert(salePayload).select('id').single();
    if(saleError) throw new Error('Não foi possível salvar a venda: '+saleError.message);
    const items=saleDraftItems.map(item=>({
-     id_do_proprietario:currentUser.id,
-     venda_id:sale.id,
+       venda_id:sale.id,
      id_do_produto:null,
      descricao_produto:item.name,
      quantidade:item.qty,
