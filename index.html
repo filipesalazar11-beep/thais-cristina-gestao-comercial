@@ -56,7 +56,7 @@
 </div>
 <div class="field"><label>Total da venda</label><strong id="saleGrandTotal">R$ 0,00</strong></div>
 <div class="notice">Esta primeira etapa organiza o lançamento e os cálculos na tela. A gravação definitiva será ligada às colunas reais de vendas, itens e pagamentos do Supabase após validar o esquema completo dessas tabelas.</div>
-<button class="btn" type="button" disabled style="opacity:.55">Finalizar venda — integração pendente</button>
+<button class="btn" type="button" id="finalizeSaleBtn">Finalizar venda</button><div class="auth-error" id="saleSaveError"></div>
 </div></section>
 <section class="view" id="products"><div class="welcome"><div><div class="eyebrow">CATÁLOGO DESATIVADO</div><h1>Produtos e estoque</h1><p>O controle de estoque foi retirado do fluxo de vendas.</p></div></div><div class="panel"><div class="notice">Os produtos serão informados diretamente em cada venda, sem necessidade de cadastro prévio.</div><div class="empty">Use a aba Vendas para lançar os produtos manualmente.</div></div><div id="productsList" style="display:none"></div><input id="productSearch" style="display:none"></section>
 <section class="view" id="customers"><div class="welcome"><div><div class="eyebrow">RELACIONAMENTO</div><h1>Clientes</h1><p>Cadastro e histórico de compras.</p></div><button class="btn" onclick="openCustomerModal()">+ Novo cliente</button></div><div class="panel"><div class="field"><label>Buscar cliente</label><input id="customerSearch" placeholder="Nome ou telefone..." /></div><div id="customersList" class="record-list"><div class="empty">Nenhum cliente cadastrado.</div></div></div></section>
@@ -238,6 +238,67 @@ $('addSaleItemBtn').addEventListener('click',()=>{
 });
 $('saleItemsList').addEventListener('click',e=>{const b=e.target.closest('[data-remove-sale-item]');if(!b)return;saleDraftItems.splice(Number(b.dataset.removeSaleItem),1);renderSaleDraft();});
 $('saleDiscount').addEventListener('input',renderSaleDraft);
+
+
+async function finalizeSale(){
+ const btn=$('finalizeSaleBtn'), err=$('saleSaveError');
+ err.style.display='none';
+ if(!currentUser){err.textContent='Faça login para registrar a venda.';err.style.display='block';return;}
+ const customerId=$('saleCustomerSelect')?.value;
+ if(!customerId){err.textContent='Selecione um cliente cadastrado.';err.style.display='block';return;}
+ if(!saleDraftItems.length){err.textContent='Adicione pelo menos um produto à venda.';err.style.display='block';return;}
+ const subtotal=saleDraftItems.reduce((a,x)=>a+x.qty*x.price,0);
+ const discount=Math.max(0,Number($('saleDiscount')?.value||0));
+ if(discount>subtotal){err.textContent='O desconto não pode ser maior que o subtotal.';err.style.display='block';return;}
+ const total=subtotal-discount;
+ const cost=saleDraftItems.reduce((a,x)=>a+x.qty*x.cost,0);
+ const condition=$('salePaymentMethod')?.value||'À vista';
+ const status=condition==='À vista'?'pendente':(condition==='Pagamento parcial'?'parcial':'pendente');
+ const salePayload={
+   id_do_proprietario:currentUser.id,
+   cliente_id:customerId,
+   data_venda:new Date().toISOString(),
+   condicao_pagamento:condition,
+   status,
+   subtotal,
+   desconto:discount,
+   total,
+   observações:($('saleNotes')?.value||'').trim()||null
+ };
+ btn.disabled=true;btn.textContent='Salvando venda...';
+ try{
+   const {data:sale,error:saleError}=await db.from('vendas').insert(salePayload).select('id').single();
+   if(saleError) throw new Error('Não foi possível salvar a venda: '+saleError.message);
+   const items=saleDraftItems.map(item=>({
+     id_do_proprietario:currentUser.id,
+     venda_id:sale.id,
+     id_do_produto:null,
+     descricao_produto:item.name,
+     quantidade:item.qty,
+     preco_unitario:item.price,
+     custo_unitario:item.cost,
+     desconto:0,
+     total:item.qty*item.price
+   }));
+   const {error:itemError}=await db.from('itens_venda').insert(items);
+   if(itemError){
+     // Roll back the parent sale to avoid leaving an incomplete sale record.
+     await db.from('vendas').delete().eq('id',sale.id);
+     throw new Error('A venda foi iniciada, mas os itens não puderam ser gravados. O registro principal foi revertido. Detalhe: '+itemError.message);
+   }
+   alert('Venda registrada com sucesso!');
+   saleDraftItems.length=0;
+   $('saleDiscount').value='0';$('saleNotes').value='';
+   renderSaleDraft();
+   setStatus('Venda salva e sincronizada');
+   showView('dashboard');
+ }catch(ex){
+   err.textContent=ex.message||String(ex);err.style.display='block';
+ }finally{
+   btn.disabled=false;btn.textContent='Finalizar venda';
+ }
+}
+$('finalizeSaleBtn')?.addEventListener('click',finalizeSale);
 
 startApp();
 </script>
