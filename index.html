@@ -21,10 +21,10 @@
 <div class="layout"><aside class="sidebar"><div class="nav-label">MENU PRINCIPAL</div><a class="nav active" data-view="dashboard"><span class="ico">⌂</span>Visão geral</a><a class="nav" data-view="sales"><span class="ico">▣</span>Vendas</a><a class="nav" data-view="customers"><span class="ico">♙</span>Clientes</a><a class="nav" data-view="crm"><span class="ico">♡</span>Clientes para reativar</a><a class="nav" data-view="intelligence"><span class="ico">▤</span>Inteligência comercial</a><a class="nav" data-view="receivables"><span class="ico">◷</span>Contas a receber</a><a class="nav" data-view="finance"><span class="ico">＄</span>Financeiro</a><a class="nav" data-view="reports"><span class="ico">▥</span>Relatórios</a><div class="nav-label" style="margin-top:22px">SISTEMA</div><a class="nav" data-view="settings"><span class="ico">⚙</span>Configurações</a></aside>
 <main class="main">
 <section class="view active" id="dashboard"><div class="welcome"><div><div class="eyebrow">PAINEL DE CONTROLE</div><h1>Olá, Thaís! ♡</h1><p>Acompanhe os principais números do seu negócio.</p></div><div class="date" id="today"></div></div>
-<div class="grid"><div class="metric"><div class="metric-top"><span>Vendas do mês</span><span class="metric-icon">▣</span></div><strong>R$ 0,00</strong><small>Faturamento registrado</small></div><div class="metric"><div class="metric-top"><span>Lucro bruto</span><span class="metric-icon">↗</span></div><strong>R$ 0,00</strong><small>Vendas menos custo dos produtos</small></div><div class="metric"><div class="metric-top"><span>A receber</span><span class="metric-icon">◷</span></div><strong>R$ 0,00</strong><small>Valores pendentes de clientes</small></div><div class="metric"><div class="metric-top"><span>Valor em estoque</span><span class="metric-icon">◇</span></div><strong>R$ 0,00</strong><small>Calculado pelo custo de aquisição</small></div></div>
-<div class="section-grid"><div class="panel"><div class="panel-head"><div><h2>Resumo de vendas</h2><div class="sub">Acompanhe o movimento comercial</div></div><span class="pill">Este mês</span></div><div class="empty"><div class="big">♡</div>As vendas registradas aparecerão aqui.</div></div><div class="panel"><div class="panel-head"><div><h2>Ações rápidas</h2><div class="sub">Atalhos para a rotina</div></div></div><div class="quick"><button data-go="sales"><b>▣</b>Registrar venda</button><button data-go="products"><b>◇</b>Cadastrar produto</button><button data-go="customers"><b>♙</b>Novo cliente</button><button data-go="receivables"><b>◷</b>Ver pendências</button></div></div></div>
+<div class="grid"><div class="metric"><div class="metric-top"><span>Vendas do mês</span><span class="metric-icon">▣</span></div><strong id="dashSalesMonth">R$ 0,00</strong><small>Faturamento registrado</small></div><div class="metric"><div class="metric-top"><span>Lucro bruto</span><span class="metric-icon">↗</span></div><strong id="dashGrossProfit">R$ 0,00</strong><small>Vendas menos custo dos produtos</small></div><div class="metric"><div class="metric-top"><span>A receber</span><span class="metric-icon">◷</span></div><strong id="dashReceivable">R$ 0,00</strong><small>Valores pendentes de clientes</small></div><div class="metric"><div class="metric-top"><span>Valor em estoque</span><span class="metric-icon">◇</span></div><strong id="dashStockValue">R$ 0,00</strong><small>Controle de estoque desativado</small></div></div>
+<div class="section-grid"><div class="panel"><div class="panel-head"><div><h2>Resumo de vendas</h2><div class="sub">Acompanhe o movimento comercial</div></div><span class="pill">Este mês</span></div><div id="dashSalesSummary" class="empty"><div class="big">♡</div>Carregando vendas...</div></div><div class="panel"><div class="panel-head"><div><h2>Ações rápidas</h2><div class="sub">Atalhos para a rotina</div></div></div><div class="quick"><button data-go="sales"><b>▣</b>Registrar venda</button><button data-go="products"><b>◇</b>Cadastrar produto</button><button data-go="customers"><b>♙</b>Novo cliente</button><button data-go="receivables"><b>◷</b>Ver pendências</button></div></div></div>
 <div class="panel" style="margin-top:15px"><div class="panel-head"><div><h2>Relacionamento com clientes</h2><div class="sub">Acompanhe clientes que podem precisar de um novo contato</div></div><button class="btn secondary" data-go="crm">Ver clientes</button></div><div class="notice">O sistema identificará automaticamente clientes sem compras recentes, usando a data da última venda registrada.</div><div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="metric" style="min-height:95px"><div class="metric-top">30+ dias</div><strong>0</strong><small>Acompanhar</small></div><div class="metric" style="min-height:95px"><div class="metric-top">45+ dias</div><strong>0</strong><small>Atenção</small></div><div class="metric" style="min-height:95px"><div class="metric-top">60+ dias</div><strong>0</strong><small>Reativar</small></div></div></div>
-<div class="panel" style="margin-top:15px"><div class="panel-head"><div><h2>Últimas vendas</h2><div class="sub">Histórico recente de movimentações</div></div><button class="btn secondary" data-go="sales">Nova venda</button></div><div class="empty">Nenhuma venda registrada ainda.</div></div></section>
+<div class="panel" style="margin-top:15px"><div class="panel-head"><div><h2>Últimas vendas</h2><div class="sub">Histórico recente de movimentações</div></div><button class="btn secondary" data-go="sales">Nova venda</button></div><div id="dashRecentSales" class="empty">Carregando vendas...</div></div></section>
 <section class="view" id="sales"><div class="welcome"><div><div class="eyebrow">COMERCIAL</div><h1>Registrar venda</h1><p>Inclua vários produtos na mesma venda.</p></div></div>
 <div class="panel">
 <div class="notice">Informe cada produto manualmente. O sistema calcula o subtotal, o custo e o lucro dos itens adicionados.</div>
@@ -101,6 +101,39 @@ const setStatus = (msg) => { $('syncStatus').textContent = msg; };
 const showAuthError = (msg) => { $('authError').textContent = msg; $('authError').style.display = 'block'; };
 const esc = (v='') => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = v => Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+
+async function loadDashboardData(){
+ const [salesRes,itemsRes,paymentsRes]=await Promise.all([
+  db.from('vendas').select('id,cliente_id,data_venda,total,status').order('data_venda',{ascending:false}),
+  db.from('itens_venda').select('venda_id,quantidade,preco_unitario,custo_unitario,total'),
+  db.from('pagamentos').select('venda_id,valor')
+ ]);
+ if(salesRes.error){console.error('Dashboard vendas:',salesRes.error);return;}
+ if(itemsRes.error){console.error('Dashboard itens:',itemsRes.error);return;}
+ if(paymentsRes.error){console.warn('Dashboard pagamentos:',paymentsRes.error);}
+ const sales=salesRes.data||[], items=itemsRes.data||[], payments=paymentsRes.data||[];
+ const now=new Date(), monthStart=new Date(now.getFullYear(),now.getMonth(),1);
+ const monthSales=sales.filter(v=>new Date(v.data_venda)>=monthStart);
+ const monthIds=new Set(monthSales.map(v=>v.id));
+ const monthRevenue=monthSales.reduce((a,v)=>a+Number(v.total||0),0);
+ const costBySale={};
+ items.forEach(i=>{costBySale[i.venda_id]=(costBySale[i.venda_id]||0)+Number(i.quantidade||0)*Number(i.custo_unitario||0);});
+ const monthCost=monthSales.reduce((a,v)=>a+(costBySale[v.id]||0),0);
+ const paidBySale={};
+ payments.forEach(p=>{paidBySale[p.venda_id]=(paidBySale[p.venda_id]||0)+Number(p.valor||0);});
+ const receivable=sales.reduce((a,v)=>a+Math.max(0,Number(v.total||0)-(paidBySale[v.id]||0)),0);
+ $('dashSalesMonth').textContent=money(monthRevenue);
+ $('dashGrossProfit').textContent=money(monthRevenue-monthCost);
+ $('dashReceivable').textContent=money(receivable);
+ $('dashStockValue').textContent='—';
+ const summary=$('dashSalesSummary');
+ summary.className=monthSales.length?'table-wrap':'empty';
+ summary.innerHTML=monthSales.length?`<strong>${monthSales.length} venda(s) neste mês</strong><div class="sub">Faturamento: ${money(monthRevenue)} · Lucro bruto estimado: ${money(monthRevenue-monthCost)}</div>`:'<div class="big">♡</div>Nenhuma venda registrada neste mês.';
+ const recent=$('dashRecentSales');
+ recent.className=sales.length?'table-wrap':'empty';
+ recent.innerHTML=sales.length?`<table><thead><tr><th>Data</th><th>Cliente</th><th>Valor</th><th>Status</th></tr></thead><tbody>${sales.slice(0,8).map(v=>{const c=customersCache.find(x=>String(x.id)===String(v.cliente_id));return `<tr><td>${new Date(v.data_venda).toLocaleDateString('pt-BR')}</td><td>${esc(c?.nome||'Cliente')}</td><td>${money(v.total)}</td><td><span class="pill green">${esc(v.status||'concluida')}</span></td></tr>`;}).join('')}</tbody></table>`:'Nenhuma venda registrada ainda.';
+}
+
 async function startApp(){
   setStatus('Verificando acesso...');
   const {data:{session},error} = await db.auth.getSession();
@@ -113,6 +146,7 @@ async function activateSession(user){
   $('accountEmail').textContent='Conectado como: '+(user.email||'usuário autenticado');
   setStatus('Sincronizando dados...');
   await Promise.all([loadCustomers(),loadProducts()]);
+  await loadDashboardData();
   setStatus('Sincronizado');
 }
 db.auth.onAuthStateChange(async (event,session)=>{
@@ -299,6 +333,7 @@ async function finalizeSale(){
    $('saleDiscount').value='0';$('saleNotes').value='';
    renderSaleDraft();
    await loadProducts();
+   await loadDashboardData();
    setStatus('Venda salva e sincronizada');
    showView('dashboard');
  }catch(ex){
