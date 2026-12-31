@@ -13,12 +13,8 @@
 @media(max-width:420px){.intel-kpis{grid-template-columns:1fr 1fr}.intel-kpi strong{font-size:19px}}
 
 .auth-overlay{position:fixed;inset:0;background:rgba(60,25,42,.42);display:none;align-items:center;justify-content:center;padding:18px;z-index:30}.auth-card,.modal-card{width:min(100%,430px);background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 18px 60px rgba(70,20,45,.2)}
-/* Scanner: keep the action button inside the visible, scrollable dialog on small phones. */
-#barcodeScannerModal{z-index:10000;overflow-y:auto;align-items:flex-start;padding:12px 12px calc(18px + env(safe-area-inset-bottom));touch-action:pan-y}
-#barcodeScannerModal .auth-card{width:min(560px,100%);max-height:calc(100dvh - 24px);overflow-y:auto;margin:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-#barcodeVideo{max-height:min(42vh,360px)!important;min-height:180px;touch-action:pan-y}
-#captureBarcodeBtn,#closeScannerBtn{position:relative;z-index:2;min-height:48px;touch-action:manipulation;pointer-events:auto}
-#cameraStatus{min-height:28px;margin:10px 0 0}.auth-card h2,.modal-card h2{margin:0 0 7px}.auth-card p{color:var(--muted);font-size:13px;margin:0 0 18px}.auth-error{display:none;background:#fff0f2;color:#a52e4c;padding:10px 12px;border-radius:9px;font-size:12px;margin:10px 0}.modal-overlay{position:fixed;inset:0;background:rgba(60,25,42,.42);display:none;align-items:center;justify-content:center;padding:18px;z-index:25}.modal-card{max-height:90vh;overflow:auto}.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}.record-list{display:grid;gap:9px;margin-top:14px}.record-card{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;justify-content:space-between;gap:12px;align-items:center;background:#fff}.record-card strong{display:block;font-size:13px}.record-card small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.record-actions{display:flex;gap:6px}.record-actions button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 9px;color:var(--pink);cursor:pointer;font-size:11px}.sync-status{font-size:11px;color:var(--muted)}.top-actions .btn{padding:8px 11px}@media(max-width:520px){.auth-card,.modal-card{padding:18px}.record-card{align-items:flex-start;flex-direction:column}.record-actions{width:100%}}
+ .auth-card h2,.modal-card h2{margin:0 0 7px}.auth-card p{color:var(--muted);font-size:13px;margin:0 0 18px}.auth-error{display:none;background:#fff0f2;color:#a52e4c;padding:10px 12px;border-radius:9px;font-size:12px;margin:10px 0}.modal-overlay{position:fixed;inset:0;background:rgba(60,25,42,.42);display:none;align-items:center;justify-content:center;padding:18px;z-index:25}.modal-card{max-height:90vh;overflow:auto}.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}.record-list{display:grid;gap:9px;margin-top:14px}.record-card{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;justify-content:space-between;gap:12px;align-items:center;background:#fff}.record-card strong{display:block;font-size:13px}.record-card small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.record-actions{display:flex;gap:6px}.record-actions button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 9px;color:var(--pink);cursor:pointer;font-size:11px}.sync-status{font-size:11px;color:var(--muted)}.top-actions .btn{padding:8px 11px}@media(max-width:520px){.auth-card,.modal-card{padding:18px}.record-card{align-items:flex-start;flex-direction:column}.record-actions{width:100%}}
+.autocomplete-wrap{position:relative}.autocomplete-list{position:absolute;left:0;right:0;top:calc(100% - 8px);z-index:40;background:#fff;border:1px solid #efd5df;border-radius:11px;box-shadow:0 12px 28px rgba(80,30,50,.14);max-height:230px;overflow:auto;display:none}.autocomplete-list.open{display:block}.autocomplete-option{display:block;width:100%;border:0;border-bottom:1px solid #f6edf0;background:#fff;text-align:left;padding:11px 13px;color:var(--ink);font:inherit;cursor:pointer}.autocomplete-option:last-child{border-bottom:0}.autocomplete-option:hover,.autocomplete-option:focus{background:var(--pink3);outline:none}.autocomplete-option small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.autocomplete-empty{padding:12px;color:var(--muted);font-size:12px}
 </style></head>
 <body><div class="app">
 <header class="topbar"><div class="brand"><div class="brandmark">TC♡</div><div><div class="brandname">Thaís Cristina</div><div class="brandtag">COSMÉTICOS</div></div></div><div class="top-actions"><span class="sync-status" id="syncStatus">Conectando...</span><span style="font-size:12px">Gestão comercial</span><button class="btn secondary" id="logoutBtn" style="display:none">Sair</button><div class="avatar">TC</div></div></header>
@@ -29,8 +25,8 @@
 <div class="section-grid"><div class="panel"><div class="panel-head"><div><h2>Resumo de vendas</h2><div class="sub">Acompanhe o movimento comercial</div></div><span class="pill">Este mês</span></div><div class="empty"><div class="big">♡</div>As vendas registradas aparecerão aqui.</div></div><div class="panel"><div class="panel-head"><div><h2>Ações rápidas</h2><div class="sub">Atalhos para a rotina</div></div></div><div class="quick"><button data-go="sales"><b>▣</b>Registrar venda</button><button data-go="products"><b>◇</b>Cadastrar produto</button><button data-go="customers"><b>♙</b>Novo cliente</button><button data-go="receivables"><b>◷</b>Ver pendências</button></div></div></div>
 <div class="panel" style="margin-top:15px"><div class="panel-head"><div><h2>Relacionamento com clientes</h2><div class="sub">Acompanhe clientes que podem precisar de um novo contato</div></div><button class="btn secondary" data-go="crm">Ver clientes</button></div><div class="notice">O sistema identificará automaticamente clientes sem compras recentes, usando a data da última venda registrada.</div><div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="metric" style="min-height:95px"><div class="metric-top">30+ dias</div><strong>0</strong><small>Acompanhar</small></div><div class="metric" style="min-height:95px"><div class="metric-top">45+ dias</div><strong>0</strong><small>Atenção</small></div><div class="metric" style="min-height:95px"><div class="metric-top">60+ dias</div><strong>0</strong><small>Reativar</small></div></div></div>
 <div class="panel" style="margin-top:15px"><div class="panel-head"><div><h2>Últimas vendas</h2><div class="sub">Histórico recente de movimentações</div></div><button class="btn secondary" data-go="sales">Nova venda</button></div><div class="empty">Nenhuma venda registrada ainda.</div></div></section>
-<section class="view" id="sales"><div class="welcome"><div><div class="eyebrow">COMERCIAL</div><h1>Registrar venda</h1><p>Localize os produtos pelo código de barras cadastrado.</p></div></div><div class="panel"><div class="notice">Aponte a câmera para o código de barras de um produto já cadastrado. O leitor localizará o cadastro pelo código exato.</div><div class="scanner-box"><div class="camera">▥</div><h2>Identificar produto</h2><p class="muted" id="scannerMessage">Abra a câmera para ler o código de barras ou informe o código manualmente.</p><button class="btn" id="openScannerBtn" type="button">Abrir leitor da câmera</button><div class="form-row" style="margin-top:14px"><div class="field"><label for="manualBarcode">Código de barras (alternativa)</label><input id="manualBarcode" inputmode="numeric" autocomplete="off" placeholder="Digite ou cole o código"></div><button class="btn secondary" id="findBarcodeBtn" type="button" style="align-self:end">Localizar produto</button></div><div id="scannerResult" class="sync-status" aria-live="polite"></div></div><div class="form-row" style="margin-top:18px"><div class="field"><label for="saleCustomerSelect">Cliente</label><select id="saleCustomerSelect" required><option value="">Carregando clientes...</option></select><small class="muted" id="saleCustomerHint">Selecione um cliente já cadastrado.</small></div><div class="field"><label>Forma de pagamento</label><select><option>À vista</option><option>Pagamento parcial</option><option>A prazo</option></select></div></div><div class="empty">Nenhum produto adicionado à venda.</div><button class="btn" disabled style="opacity:.5">Finalizar venda (aguardando produtos)</button></div></section>
-<section class="view" id="products"><div class="welcome"><div><div class="eyebrow">CATÁLOGO</div><h1>Produtos e estoque</h1><p>Cadastro único para padronizar vendas e controlar quantidades.</p></div><button class="btn" onclick="openProductModal()">+ Novo produto</button></div><div class="panel"><div class="notice">Cada produto terá código de barras único, marca, descrição, variação, custo, preço de venda, quantidade e foto. O valor total do estoque será calculado pelo custo de aquisição.</div><div class="field"><label>Buscar produto ou código de barras</label><input id="productSearch" placeholder="Digite o nome ou leia o código..." /></div><div id="productsList" class="record-list"><div class="empty"><div class="big">◇</div>Nenhum produto cadastrado.</div></div></div></section>
+<section class="view" id="sales"><div class="welcome"><div><div class="eyebrow">COMERCIAL</div><h1>Registrar venda</h1><p>Localize os produtos cadastrados digitando o nome ou código.</p></div></div><div class="panel"><div class="notice">Digite o nome do produto ou o código de barras. Os produtos cadastrados aparecerão para seleção. Não é necessário usar a câmera.</div><div class="field autocomplete-wrap"><label for="saleProductSearch">Produto</label><input id="saleProductSearch" autocomplete="off" placeholder="Comece a digitar o nome ou código do produto"><div id="saleProductSuggestions" class="autocomplete-list" role="listbox"></div><small id="saleProductHint" class="muted">Selecione um produto cadastrado para conferir preço e estoque.</small></div><div class="form-row" style="margin-top:18px"><div class="field autocomplete-wrap"><label for="saleCustomerSearch">Cliente</label><input id="saleCustomerSearch" autocomplete="off" placeholder="Digite as primeiras letras do nome"><div id="saleCustomerSuggestions" class="autocomplete-list" role="listbox"></div><select id="saleCustomerSelect" required style="display:none"><option value="">Selecione um cliente</option></select><small class="muted" id="saleCustomerHint">Os clientes cadastrados aparecerão enquanto você digita.</small></div><div class="field"><label>Forma de pagamento</label><select id="salePaymentMethod"><option>À vista</option><option>Pagamento parcial</option><option>A prazo</option></select></div></div><div id="scannerResult" class="sync-status" aria-live="polite"></div><div class="empty">Nenhum produto adicionado à venda.</div><button class="btn" disabled style="opacity:.5">Finalizar venda (aguardando produtos)</button></div></section>
+<section class="view" id="products"><div class="welcome"><div><div class="eyebrow">CATÁLOGO</div><h1>Produtos e estoque</h1><p>Cadastro único para padronizar vendas e controlar quantidades.</p></div><button class="btn" onclick="openProductModal()">+ Novo produto</button></div><div class="panel"><div class="notice">Cadastre manualmente nome, marca, variação, código de barras opcional, custo, preço e quantidade. O valor total do estoque será calculado pelo custo de aquisição.</div><div class="field"><label>Buscar produto, marca ou código de barras</label><input id="productSearch" placeholder="Digite o nome ou leia o código..." /></div><div id="productsList" class="record-list"><div class="empty"><div class="big">◇</div>Nenhum produto cadastrado.</div></div></div></section>
 <section class="view" id="customers"><div class="welcome"><div><div class="eyebrow">RELACIONAMENTO</div><h1>Clientes</h1><p>Cadastro e histórico de compras.</p></div><button class="btn" onclick="openCustomerModal()">+ Novo cliente</button></div><div class="panel"><div class="field"><label>Buscar cliente</label><input id="customerSearch" placeholder="Nome ou telefone..." /></div><div id="customersList" class="record-list"><div class="empty">Nenhum cliente cadastrado.</div></div></div></section>
 <section class="view" id="crm"><div class="welcome"><div><div class="eyebrow">RELACIONAMENTO • CRM</div><h1>Clientes para reativar ♡</h1><p>Identifique clientes que estão há algum tempo sem comprar e retome o contato.</p></div></div><div class="notice">Os alertas serão calculados automaticamente a partir da última venda de cada cliente. Os prazos abaixo são parâmetros iniciais e poderão ser ajustados nas configurações.</div><div class="grid"><div class="metric"><div class="metric-top">Acompanhar</div><strong>30 dias</strong><small>Primeiro lembrete</small></div><div class="metric"><div class="metric-top">Atenção</div><strong>45 dias</strong><small>Contato recomendado</small></div><div class="metric"><div class="metric-top">Reativar</div><strong>60 dias</strong><small>Priorizar relacionamento</small></div><div class="metric"><div class="metric-top">Prioridade alta</div><strong>90 dias</strong><small>Revisar oportunidade</small></div></div><div class="panel" style="margin-top:15px"><div class="panel-head"><div><h2>Lista de clientes</h2><div class="sub">A lista será preenchida conforme as vendas forem registradas.</div></div><span class="pill">Automático</span></div><div class="field"><label>Buscar cliente</label><input placeholder="Nome ou telefone..." /></div><div class="empty"><div class="big">♡</div>Nenhum cliente precisa de reativação neste momento.<br>Quando houver histórico de vendas, os alertas aparecerão aqui.</div></div><div class="panel" style="margin-top:15px"><h2>Como o CRM vai funcionar</h2><ul class="muted" style="font-size:12px;line-height:1.9;padding-left:19px"><li>A última compra será atualizada automaticamente após cada venda.</li><li>O telefone cadastrado permitirá abrir uma conversa no WhatsApp.</li><li>A Thaís poderá registrar a data e o resultado de cada contato.</li><li>O sistema permitirá marcar clientes que voltaram a comprar.</li></ul><div class="notice">As mensagens serão preparadas para revisão da Thaís. O sistema não enviará mensagens automaticamente.</div></div></section>
 <section class="view" id="intelligence"><div class="welcome"><div><div class="eyebrow">ANÁLISE DO NEGÓCIO</div><h1>Inteligência comercial</h1><p>Entenda quem mais compra, quem paga melhor e quais produtos têm mais saída.</p></div></div>
@@ -50,7 +46,6 @@
 </div>
 <div class="auth-overlay" id="authOverlay"><div class="auth-card"><div class="brandmark" style="margin-bottom:12px">TC♡</div><h2>Acesso à gestão</h2><p>Entre com o e-mail e a senha cadastrados para Thaís Cristina Cosméticos.</p><form id="loginForm"><div class="field"><label for="loginEmail">E-mail</label><input id="loginEmail" type="email" autocomplete="username" required></div><div class="field"><label for="loginPassword">Senha</label><input id="loginPassword" type="password" autocomplete="current-password" required></div><div class="auth-error" id="authError"></div><button class="btn" id="loginButton" type="submit" style="width:100%">Entrar</button></form></div></div>
 <div class="modal-overlay" id="recordModal"><div class="modal-card"><h2 id="modalTitle">Novo cadastro</h2><form id="recordForm"><div id="modalFields"></div><div class="auth-error" id="modalError"></div><div class="modal-actions"><button class="btn secondary" type="button" onclick="closeRecordModal()">Cancelar</button><button class="btn" id="saveRecordBtn" type="submit">Salvar</button></div></form></div></div>
-<div id="barcodeScannerModal" class="auth-overlay" style="display:none;z-index:1000"><div class="auth-card" style="width:min(560px,96vw)"><div class="panel-head"><h2>Leitor de código de barras</h2><button class="btn secondary" id="closeScannerBtn" type="button">Fechar</button></div><p class="muted">Centralize o código de barras na imagem. A câmera traseira será utilizada quando disponível.</p><video id="barcodeVideo" playsinline muted autoplay style="display:block;width:100%;max-height:42vh;object-fit:contain;background:#111;border-radius:14px"></video><button class="btn" id="captureBarcodeBtn" type="button" style="width:100%;margin-top:12px">Capturar código agora</button><img id="barcodeSnapshot" alt="Captura da câmera" style="display:none;width:100%;max-height:180px;object-fit:contain;margin-top:10px;border-radius:10px;background:#111"><p id="cameraStatus" class="sync-status" aria-live="polite">Aguardando câmera...</p></div></div>
 <script>
 const labels={dashboard:'Visão geral',sales:'Vendas',products:'Produtos e estoque',customers:'Clientes',crm:'Clientes para reativar',receivables:'Contas a receber',finance:'Financeiro',reports:'Relatórios',settings:'Configurações',intelligence:'Inteligência comercial'};
 function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('[data-view]').forEach(n=>n.classList.toggle('active',n.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'});}
@@ -108,11 +103,25 @@ async function loadCustomers(){
 function renderSaleCustomerOptions(){
  const select=$('saleCustomerSelect');if(!select)return;
  const previous=select.value;
- if(!customersCache.length){select.innerHTML='<option value="">Nenhum cliente cadastrado</option>';select.disabled=true;$('saleCustomerHint').textContent='Cadastre o cliente na aba Clientes para selecioná-lo na venda.';return;}
- select.disabled=false;
  select.innerHTML='<option value="">Selecione um cliente</option>'+customersCache.map(c=>`<option value="${esc(c.id)}">${esc(c.nome)}${c.telefone?' · '+esc(c.telefone):''}</option>`).join('');
  if(customersCache.some(c=>String(c.id)===previous))select.value=previous;
- $('saleCustomerHint').textContent=`${customersCache.length} cliente(s) disponível(is) para seleção.`;
+ const hint=$('saleCustomerHint');if(hint)hint.textContent=customersCache.length?`${customersCache.length} cliente(s) cadastrado(s). Digite para localizar.`:'Nenhum cliente cadastrado. Cadastre primeiro na aba Clientes.';
+}
+function renderCustomerSuggestions(){
+ const input=$('saleCustomerSearch'),box=$('saleCustomerSuggestions'),select=$('saleCustomerSelect');if(!input||!box||!select)return;
+ const q=input.value.trim().toLocaleLowerCase('pt-BR');select.value='';
+ if(!q){box.innerHTML='';box.classList.remove('open');return;}
+ const rows=customersCache.filter(c=>String(c.nome||'').toLocaleLowerCase('pt-BR').includes(q)||(c.telefone||'').replace(/\D/g,'').includes(q.replace(/\D/g,''))).slice(0,12);
+ box.innerHTML=rows.length?rows.map(c=>`<button type="button" class="autocomplete-option" data-pick-customer="${esc(c.id)}"><strong>${esc(c.nome)}</strong><small>${esc(c.telefone||'Telefone não informado')}</small></button>`).join(''):'<div class="autocomplete-empty">Nenhum cliente encontrado. Cadastre-o na aba Clientes.</div>';
+ box.classList.add('open');
+}
+function renderProductSuggestions(){
+ const input=$('saleProductSearch'),box=$('saleProductSuggestions');if(!input||!box)return;
+ const q=input.value.trim().toLocaleLowerCase('pt-BR');
+ if(!q){box.innerHTML='';box.classList.remove('open');$('saleProductHint').textContent='Selecione um produto cadastrado para conferir preço e estoque.';return;}
+ const rows=productsCache.filter(p=>[p.descricao,p.marca,p.variacao,p.codigo_barras].some(v=>String(v||'').toLocaleLowerCase('pt-BR').includes(q))).slice(0,12);
+ box.innerHTML=rows.length?rows.map(p=>`<button type="button" class="autocomplete-option" data-pick-product="${esc(p.id)}"><strong>${esc(p.descricao)}${p.variacao?' · '+esc(p.variacao):''}</strong><small>${esc(p.marca||'Sem marca')} · ${money(p.preco_venda)} · Estoque: ${Number(p.quantidade)}${p.codigo_barras?' · '+esc(p.codigo_barras):''}</small></button>`).join(''):'<div class="autocomplete-empty">Nenhum produto encontrado. Cadastre-o em Produtos e estoque.</div>';
+ box.classList.add('open');
 }
 function renderCustomers(){
  const q=($('customerSearch')?.value||'').toLowerCase();const rows=customersCache.filter(c=>(c.nome+' '+(c.telefone||'')).toLowerCase().includes(q));
@@ -135,36 +144,8 @@ function openModal(mode,record=null){
   $('modalFields').innerHTML=`<div class="field"><label>Nome *</label><input name="nome" required maxlength="160" value="${esc(record?.nome||'')}"></div><div class="field"><label>Telefone</label><input name="telefone" value="${esc(record?.telefone||'')}"></div><div class="field"><label>E-mail</label><input name="email" type="email" value="${esc(record?.email||'')}"></div><div class="field"><label>Data de nascimento</label><input name="data_nascimento" type="date" value="${esc(record?.data_nascimento||'')}"></div><div class="field"><label>Observações</label><input name="observacoes" value="${esc(record?.observacoes||'')}"></div>`;
  } else {
   $('modalTitle').textContent=record?'Editar produto':'Novo produto';
-  $('modalFields').innerHTML=`<div class="notice">Fotografe a embalagem para extrair o texto visível e sugerir o preenchimento. Confira e corrija os dados antes de salvar.</div><div class="field"><label>Foto do produto (opcional)</label><input id="productPhotoInput" type="file" accept="image/*" capture="environment"><img id="productPhotoPreview" alt="Prévia da foto do produto" style="display:none;max-width:100%;max-height:220px;object-fit:contain;border-radius:12px;border:1px solid var(--line)"><button class="btn secondary" id="readProductPhotoBtn" type="button" disabled>Extrair texto da embalagem</button><small id="productPhotoStatus" class="muted">A leitura ajuda a sugerir nome e marca; não confirma automaticamente a identidade do produto.</small></div><div class="field"><label>Descrição *</label><input name="descricao" required maxlength="180" value="${esc(record?.descricao||'')}"></div><div class="form-row"><div class="field"><label>Marca</label><input name="marca" value="${esc(record?.marca||'')}"></div><div class="field"><label>Variação</label><input name="variacao" value="${esc(record?.variacao||'')}"></div></div><div class="field"><label>Código de barras</label><input name="codigo_barras" value="${esc(record?.codigo_barras||'')}"></div><div class="form-row"><div class="field"><label>Custo (R$) *</label><input name="custo" type="number" min="0" step="0.01" required value="${record?.custo??'0'}"></div><div class="field"><label>Preço de venda (R$) *</label><input name="preco_venda" type="number" min="0" step="0.01" required value="${record?.preco_venda??'0'}"></div></div><div class="field"><label>Quantidade em estoque *</label><input name="quantidade" type="number" min="0" step="0.001" required value="${record?.quantidade??'0'}"></div>`;
-  setupProductPhotoReader();
+  $('modalFields').innerHTML=`<div class="notice">Preencha manualmente os dados do produto. O nome e a marca ficarão salvos no catálogo para facilitar as próximas vendas.</div><div class="field"><label>Nome / descrição do produto *</label><input name="descricao" required maxlength=180 autocomplete="off" placeholder="Ex.: Imensi Intense" value="${esc(record?.descricao||'')}"></div><div class="form-row"><div class="field"><label>Marca</label><input name="marca" autocomplete="off" value="${esc(record?.marca||'')}"></div><div class="field"><label>Variação</label><input name="variacao" autocomplete="off" value="${esc(record?.variacao||'')}"></div></div><div class="field"><label>Código de barras (opcional)</label><input name="codigo_barras" inputmode="numeric" autocomplete="off" value="${esc(record?.codigo_barras||'')}"></div><div class="form-row"><div class="field"><label>Custo (R$) *</label><input name="custo" type="number" min="0" step="0.01" required value="${record?.custo??'0'}"></div><div class="field"><label>Preço de venda (R$) *</label><input name="preco_venda" type="number" min="0" step="0.01" required value="${record?.preco_venda??'0'}"></div></div><div class="field"><label>Quantidade em estoque *</label><input name="quantidade" type="number" min="0" step="0.001" required value="${record?.quantidade??'0'}"></div>`;
  }
-}
-let productPhotoFile=null;
-function setupProductPhotoReader(){
- productPhotoFile=null;
- const input=$('productPhotoInput'),preview=$('productPhotoPreview'),button=$('readProductPhotoBtn'),status=$('productPhotoStatus');
- if(!input||!preview||!button)return;
- input.addEventListener('change',()=>{productPhotoFile=input.files?.[0]||null;button.disabled=!productPhotoFile;if(productPhotoFile){preview.src=URL.createObjectURL(productPhotoFile);preview.style.display='block';status.textContent='Foto carregada. Toque em “Extrair texto da embalagem”.';}else{preview.style.display='none';preview.removeAttribute('src');status.textContent='A leitura ajuda a sugerir nome e marca; não confirma automaticamente a identidade do produto.';}});
- button.addEventListener('click',async()=>{
-  if(!productPhotoFile)return;
-  button.disabled=true;button.textContent='Lendo embalagem...';status.textContent='Processando o texto visível na imagem. Isso pode levar alguns segundos.';
-  try{
-   const Tesseract=await import('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.esm.min.js');
-   const result=await Tesseract.recognize(productPhotoFile,'por+eng');
-   const text=String(result?.data?.text||'').replace(/[\t ]+/g,' ').split('\n').map(x=>x.trim()).filter(Boolean);
-   if(!text.length){status.textContent='Não foi possível ler texto suficiente. Tente uma foto mais próxima, nítida e bem iluminada.';return;}
-   const description=$('recordForm').elements.namedItem('descricao');
-   const brand=$('recordForm').elements.namedItem('marca');
-   const clean=text.slice(0,5).join(' ').replace(/\s{2,}/g,' ').slice(0,180);
-   if(description&&!description.value.trim())description.value=clean;
-   if(brand&&!brand.value.trim()){
-    const brandGuess=text.find(x=>/eudora|natura|avon|botic[aá]rio|jequiti|mary kay|quem disse berenice/i.test(x));
-    if(brandGuess)brand.value=brandGuess.slice(0,80);
-   }
-   status.textContent='Texto extraído. A descrição foi sugerida; revise nome, marca e variação antes de salvar. Texto identificado: '+text.slice(0,4).join(' | ').slice(0,260);
-  }catch(err){status.textContent='Não foi possível processar a foto. Verifique a conexão e tente novamente.';}
-  finally{button.disabled=false;button.textContent='Extrair texto da embalagem';}
- });
 }
 window.openCustomerModal=()=>openModal('customer');window.openProductModal=()=>openModal('product');window.closeRecordModal=()=>$('recordModal').style.display='none';
 $('recordForm').addEventListener('submit',async e=>{
@@ -189,109 +170,28 @@ $('productsList').addEventListener('click',async e=>{
  if(del){const r=productsCache.find(x=>x.id===del.dataset.deleteProduct);if(r&&confirm(`Excluir o produto ${r.descricao}?`)){const {error}=await db.from('produtos').update({ativo:false}).eq('id',r.id);if(error){alert('Não foi possível inativar: '+error.message);return;}await loadProducts();}}
 });
 
-// Leitor de código de barras: câmera traseira + BarcodeDetector nativo.
-let scannerStream=null, scannerTimer=null, scannerActive=false, barcodeDetector=null, zxingControls=null, lastDetectedCode='', lastDetectedAt=0;
-function stopBarcodeScanner(){
- scannerActive=false;
- if(scannerTimer){clearTimeout(scannerTimer);scannerTimer=null;}
- if(zxingControls){try{zxingControls.stop();}catch(e){}zxingControls=null;}
- if(scannerStream){scannerStream.getTracks().forEach(track=>track.stop());scannerStream=null;}
- const video=$('barcodeVideo');if(video){video.pause();video.srcObject=null;}
- $('barcodeScannerModal').style.display='none';
- const snap=$('barcodeSnapshot');if(snap){snap.removeAttribute('src');snap.style.display='none';}
-}
-function showBarcodeResult(message,isError=false){
- $('scannerResult').textContent=message;
- $('scannerResult').style.color=isError?'#b42318':'#287a54';
-}
-function findProductByBarcode(code){
- const normalized=String(code||'').trim();
- if(!normalized){showBarcodeResult('Informe um código de barras.',true);return;}
- const product=productsCache.find(p=>String(p.codigo_barras||'').trim()===normalized);
- if(!product){showBarcodeResult(`Nenhum produto ativo foi encontrado com o código ${normalized}. Confira o cadastro em Produtos e estoque.`,true);$('scannerMessage').textContent='Código lido, mas não localizado no cadastro.';return;}
- if(Number(product.quantidade||0)<=0){showBarcodeResult(`${product.descricao} foi localizado, mas está sem estoque.`,true);return;}
- $('manualBarcode').value=normalized;
- $('scannerMessage').textContent=`Produto localizado: ${product.descricao}${product.variacao?' · '+product.variacao:''}.`;
- showBarcodeResult(`Encontrado: ${product.descricao} · ${money(product.preco_venda)} · Estoque: ${product.quantidade}. O cadastro foi identificado corretamente.`);
- stopBarcodeScanner();
-}
-async function scanBarcodeFrame(){
- if(!scannerActive||!barcodeDetector)return;
- const video=$('barcodeVideo');
- if(video.readyState>=2){
-  try{
-   const codes=await barcodeDetector.detect(video);
-   if(codes.length){
-    const code=String(codes[0].rawValue||'').trim(),now=Date.now();
-    if(code&&(code!==lastDetectedCode||now-lastDetectedAt>1800)){
-     lastDetectedCode=code;lastDetectedAt=now;findProductByBarcode(code);return;
-    }
-   }
-  }catch(err){$('cameraStatus').textContent='Não foi possível interpretar a imagem. Ajuste a posição do código.';}
- }
- if(scannerActive)scannerTimer=setTimeout(scanBarcodeFrame,180);
-}
-async function captureBarcodeNow(){
- const video=$('barcodeVideo'),status=$('cameraStatus'),button=$('captureBarcodeBtn');
- if(!video||!video.srcObject||video.readyState<2||!video.videoWidth){status.textContent='A câmera ainda está iniciando. Aguarde a imagem aparecer e tente novamente.';return;}
- button.disabled=true;button.textContent='Analisando captura...';
- try{
-  const canvas=document.createElement('canvas');canvas.width=video.videoWidth;canvas.height=video.videoHeight;
-  const ctx=canvas.getContext('2d');ctx.drawImage(video,0,0,canvas.width,canvas.height);
-  const snapshot=$('barcodeSnapshot');
-  if(snapshot){snapshot.src=canvas.toDataURL('image/jpeg',.82);snapshot.style.display='block';}
-  if('BarcodeDetector' in window&&barcodeDetector){
-   const codes=await barcodeDetector.detect(canvas);
-   if(codes.length){status.textContent='Código identificado na captura.';findProductByBarcode(codes[0].rawValue);return;}
-   status.textContent='Foto capturada, mas o código não foi reconhecido. Aproxime a embalagem, deixe as barras nítidas e tente novamente.';
-  }else{
-   status.textContent='Foto capturada. Este navegador não oferece leitura manual nesta função; mantenha o código centralizado para o leitor automático tentar identificá-lo.';
-  }
- }catch(err){status.textContent='Não foi possível capturar a imagem. Verifique a câmera e tente novamente.';}
- finally{button.disabled=false;button.textContent='Capturar código agora';}
-}
-async function openBarcodeScanner(){
- if(!currentUser){showBarcodeResult('Entre no sistema antes de utilizar o leitor.',true);return;}
- if(!navigator.mediaDevices?.getUserMedia){showBarcodeResult('Este navegador não oferece acesso à câmera. Informe o código manualmente.',true);return;}
- try{
-  $('barcodeScannerModal').style.display='flex';
-  $('cameraStatus').textContent='Solicitando acesso à câmera...';
-  const video=$('barcodeVideo');
-  if('BarcodeDetector' in window){
-   const supported=await BarcodeDetector.getSupportedFormats();
-   const wanted=['ean_13','ean_8','upc_a','upc_e','code_128','code_39','itf','qr_code'];
-   const formats=wanted.filter(f=>supported.includes(f));
-   if(formats.length){
-    barcodeDetector=new BarcodeDetector({formats});
-    scannerStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}});
-    video.srcObject=scannerStream;await video.play();
-    scannerActive=true;lastDetectedCode='';lastDetectedAt=0;
-    $('cameraStatus').textContent='Câmera ativa. Aponte para o código de barras.';
-    scanBarcodeFrame();return;
-   }
-  }
-  // Compatibilidade: usa ZXing quando o navegador não oferece BarcodeDetector.
-  $('cameraStatus').textContent='Preparando leitor compatível...';
-  const ZXing=await import('https://cdn.jsdelivr.net/npm/@zxing/browser@0.1.5/+esm');
-  const reader=new ZXing.BrowserMultiFormatReader();
-  scannerActive=true;lastDetectedCode='';lastDetectedAt=0;
-  zxingControls=await reader.decodeFromVideoDevice(undefined,video,(result,error,controls)=>{
-   if(result&&scannerActive){findProductByBarcode(result.getText());}
-  });
-  $('cameraStatus').textContent='Câmera ativa. Aponte para o código de barras.';
- }catch(err){
-  stopBarcodeScanner();
-  const msg=err?.name==='NotAllowedError'?'Permissão da câmera negada. Autorize a câmera nas configurações do navegador.':err?.name==='NotFoundError'?'Nenhuma câmera foi encontrada neste dispositivo.':`Não foi possível iniciar o leitor: ${err.message||'erro desconhecido'}. Você também pode informar o código manualmente.`;
-  showBarcodeResult(msg,true);
- }
-}
-$('openScannerBtn').addEventListener('click',openBarcodeScanner);
-$('captureBarcodeBtn').addEventListener('click',captureBarcodeNow);
-$('closeScannerBtn').addEventListener('click',stopBarcodeScanner);
-$('barcodeScannerModal').addEventListener('click',e=>{if(e.target===$('barcodeScannerModal'))stopBarcodeScanner();});
-$('findBarcodeBtn').addEventListener('click',()=>findProductByBarcode($('manualBarcode').value));
-$('manualBarcode').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();findProductByBarcode(e.currentTarget.value);}});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&scannerActive)stopBarcodeScanner();});
+// Busca por digitação: clientes e produtos já cadastrados no Supabase.
+$('saleCustomerSearch').addEventListener('input',renderCustomerSuggestions);
+$('saleCustomerSearch').addEventListener('focus',renderCustomerSuggestions);
+$('saleCustomerSuggestions').addEventListener('click',e=>{
+ const option=e.target.closest('[data-pick-customer]');if(!option)return;
+ const customer=customersCache.find(c=>String(c.id)===option.dataset.pickCustomer);if(!customer)return;
+ $('saleCustomerSelect').value=String(customer.id);$('saleCustomerSearch').value=customer.nome;
+ $('saleCustomerSuggestions').classList.remove('open');$('saleCustomerHint').textContent=customer.telefone?`Cliente selecionado · ${customer.telefone}`:'Cliente selecionado.';
+});
+$('saleProductSearch').addEventListener('input',renderProductSuggestions);
+$('saleProductSearch').addEventListener('focus',renderProductSuggestions);
+$('saleProductSuggestions').addEventListener('click',e=>{
+ const option=e.target.closest('[data-pick-product]');if(!option)return;
+ const product=productsCache.find(p=>String(p.id)===option.dataset.pickProduct);if(!product)return;
+ $('saleProductSearch').value=product.descricao+(product.variacao?' · '+product.variacao:'');
+ $('saleProductSuggestions').classList.remove('open');
+ $('saleProductHint').textContent=`Produto localizado · ${money(product.preco_venda)} · Estoque disponível: ${Number(product.quantidade)}.`;
+});
+document.addEventListener('click',e=>{
+ if(!e.target.closest('#saleCustomerSearch')&&!e.target.closest('#saleCustomerSuggestions'))$('saleCustomerSuggestions')?.classList.remove('open');
+ if(!e.target.closest('#saleProductSearch')&&!e.target.closest('#saleProductSuggestions'))$('saleProductSuggestions')?.classList.remove('open');
+});
 startApp();
 </script>
 </body></html>
