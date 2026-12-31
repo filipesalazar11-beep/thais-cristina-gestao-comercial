@@ -270,7 +270,6 @@ async function finalizeSale(){
    if(saleError) throw new Error('Não foi possível salvar a venda: '+saleError.message);
    const items=saleDraftItems.map(item=>({
        venda_id:sale.id,
-     id_do_produto:null,
      descricao_produto:item.name,
      quantidade:item.qty,
      preco_unitario:item.price,
