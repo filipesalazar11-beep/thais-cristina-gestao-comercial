@@ -18,7 +18,7 @@
 </style></head>
 <body><div class="app">
 <header class="topbar"><div class="brand"><div class="brandmark">TC♡</div><div><div class="brandname">Thaís Cristina</div><div class="brandtag">COSMÉTICOS</div></div></div><div class="top-actions"><span class="sync-status" id="syncStatus">Conectando...</span><span style="font-size:12px">Gestão comercial</span><button class="btn secondary" id="logoutBtn" style="display:none">Sair</button><div class="avatar">TC</div></div></header>
-<div class="layout"><aside class="sidebar"><div class="nav-label">MENU PRINCIPAL</div><a class="nav active" data-view="dashboard"><span class="ico">⌂</span>Visão geral</a><a class="nav" data-view="sales"><span class="ico">▣</span>Vendas</a><a class="nav" data-view="customers"><span class="ico">♙</span>Clientes</a><a class="nav" data-view="crm"><span class="ico">♡</span>Clientes para reativar</a><a class="nav" data-view="intelligence"><span class="ico">▤</span>Inteligência comercial</a><a class="nav" data-view="receivables"><span class="ico">◷</span>Contas a receber</a><a class="nav" data-view="finance"><span class="ico">＄</span>Financeiro</a><a class="nav" data-view="reports"><span class="ico">▥</span>Relatórios</a><div class="nav-label" style="margin-top:22px">SISTEMA</div><a class="nav" data-view="settings"><span class="ico">⚙</span>Configurações</a></aside>
+<div class="layout"><aside class="sidebar"><div class="nav-label">MENU PRINCIPAL</div><a class="nav active" data-view="dashboard"><span class="ico">⌂</span>Visão geral</a><a class="nav" data-view="sales"><span class="ico">▣</span>Vendas</a><a class="nav" data-view="customers"><span class="ico">♙</span>Clientes</a><a class="nav" data-view="crm"><span class="ico">♡</span>Clientes para reativar</a><a class="nav" data-view="intelligence"><span class="ico">▤</span>Inteligência comercial</a><a class="nav" data-view="reports"><span class="ico">▥</span>Relatórios</a><div class="nav-label" style="margin-top:22px">SISTEMA</div><a class="nav" data-view="settings"><span class="ico">⚙</span>Configurações</a></aside>
 <main class="main">
 <section class="view active" id="dashboard"><div class="welcome"><div><div class="eyebrow">PAINEL DE CONTROLE</div><h1>Olá, Thaís! ♡</h1><p>Acompanhe os principais números do seu negócio.</p></div><div class="date" id="today"></div></div>
 <div class="grid"><div class="metric"><div class="metric-top"><span>Vendas do mês</span><span class="metric-icon">▣</span></div><strong id="dashSalesMonth">R$ 0,00</strong><small>Faturamento registrado</small></div><div class="metric"><div class="metric-top"><span>Lucro bruto</span><span class="metric-icon">↗</span></div><strong id="dashGrossProfit">R$ 0,00</strong><small>Vendas menos custo dos produtos</small></div><div class="metric"><div class="metric-top"><span>A receber</span><span class="metric-icon">◷</span></div><strong id="dashReceivable">R$ 0,00</strong><small>Valores pendentes de clientes</small></div><div class="metric"><div class="metric-top"><span>Valor em estoque</span><span class="metric-icon">◇</span></div><strong id="dashStockValue">R$ 0,00</strong><small>Controle de estoque desativado</small></div></div>
@@ -69,17 +69,17 @@
 <div class="panel"><div class="panel-head"><div><h2>Produtos mais vendidos</h2><div class="sub">Saída por quantidade e faturamento</div></div></div><div class="table-wrap"><table><thead><tr><th>Produto</th><th>Unidades</th><th>Faturamento</th></tr></thead><tbody id="intelProductRows"><tr><td colspan="3"><div class="ranking-empty">O ranking será preenchido a partir dos itens das vendas concluídas.</div></td></tr></tbody></table></div></div>
 <div class="panel"><div class="panel-head"><div><h2>Visão das categorias</h2><div class="sub">Distribuição dos clientes por desempenho de compras</div></div></div><div id="intelCategorySummary" class="ranking-empty">As categorias Diamante, Ouro, Prata e Bronze aparecerão aqui quando houver histórico de vendas.</div><div class="rule-note">A categoria representa volume de compras, não pontualidade. Um cliente pode comprar pouco e pagar sempre em dia; por isso, os dois indicadores permanecem separados.</div></div></div>
 </section>
-<section class="view" id="receivables"><div class="welcome"><div><div class="eyebrow">ACOMPANHAMENTO</div><h1>Contas a receber</h1><p>Controle quem pagou, quem pagou parcialmente e quem está devendo.</p></div></div><div class="grid"><div class="metric"><div class="metric-top">Total pendente</div><strong>R$ 0,00</strong></div><div class="metric"><div class="metric-top">Clientes devedores</div><strong>0</strong></div></div><div class="panel" style="margin-top:15px"><div class="empty">Nenhuma conta pendente.</div></div></section>
-<section class="view" id="finance"><div class="welcome"><div><div class="eyebrow">CONTROLE FINANCEIRO</div><h1>Financeiro</h1><p>Separação entre faturamento, recebimentos, custos e despesas.</p></div></div><div class="notice">O sistema distinguirá venda realizada de dinheiro recebido. O lucro líquido também considerará as despesas cadastradas.</div><div class="grid"><div class="metric"><div class="metric-top">Recebido</div><strong>R$ 0,00</strong></div><div class="metric"><div class="metric-top">Custos de mercadoria</div><strong>R$ 0,00</strong></div><div class="metric"><div class="metric-top">Despesas</div><strong>R$ 0,00</strong></div><div class="metric"><div class="metric-top">Lucro líquido</div><strong>R$ 0,00</strong></div></div></section>
+
+
 <section class="view" id="reports"><div class="welcome"><div><div class="eyebrow">ANÁLISE</div><h1>Relatórios</h1><p>Indicadores para entender o desempenho do negócio.</p></div></div><div class="panel"><div class="empty">Os relatórios serão alimentados automaticamente pelas vendas, estoque e movimentações financeiras.</div></div></section>
 <section class="view" id="settings"><div class="welcome"><div><div class="eyebrow">PREFERÊNCIAS</div><h1>Configurações</h1><p>Dados da loja, acesso e parâmetros de operação.</p></div></div><div class="panel"><h2>Thaís Cristina Cosméticos</h2><p class="muted">Acesso por e-mail e senha, com dados sincronizados entre dispositivos via Supabase.</p><div class="notice">Sistema conectado ao Supabase. O acesso é restrito à conta autenticada da loja.</div><div class="sync-status" id="accountEmail"></div></div></section>
 </main></div>
-<nav class="mobile-nav"><a class="nav active" data-view="dashboard"><span class="ico">⌂</span>Início</a><a class="nav" data-view="sales"><span class="ico">▣</span>Vendas</a><a class="nav" data-view="customers"><span class="ico">♙</span>Clientes</a><a class="nav" data-view="crm"><span class="ico">♡</span>Reativar</a><a class="nav" data-view="intelligence"><span class="ico">▤</span>Análise</a><a class="nav" data-view="finance"><span class="ico">＄</span>Financeiro</a></nav>
+<nav class="mobile-nav"><a class="nav active" data-view="dashboard"><span class="ico">⌂</span>Início</a><a class="nav" data-view="sales"><span class="ico">▣</span>Vendas</a><a class="nav" data-view="customers"><span class="ico">♙</span>Clientes</a><a class="nav" data-view="crm"><span class="ico">♡</span>Reativar</a><a class="nav" data-view="intelligence"><span class="ico">▤</span>Análise</a></nav>
 </div>
 <div class="auth-overlay" id="authOverlay"><div class="auth-card"><div class="brandmark" style="margin-bottom:12px">TC♡</div><h2>Acesso à gestão</h2><p>Entre com o e-mail e a senha cadastrados para Thaís Cristina Cosméticos.</p><form id="loginForm"><div class="field"><label for="loginEmail">E-mail</label><input id="loginEmail" type="email" autocomplete="username" required></div><div class="field"><label for="loginPassword">Senha</label><input id="loginPassword" type="password" autocomplete="current-password" required></div><div class="auth-error" id="authError"></div><button class="btn" id="loginButton" type="submit" style="width:100%">Entrar</button></form></div></div>
 <div class="modal-overlay" id="recordModal"><div class="modal-card"><h2 id="modalTitle">Novo cadastro</h2><form id="recordForm"><div id="modalFields"></div><div class="auth-error" id="modalError"></div><div class="modal-actions"><button class="btn secondary" type="button" onclick="closeRecordModal()">Cancelar</button><button class="btn" id="saveRecordBtn" type="submit">Salvar</button></div></form></div></div>
 <script>
-const labels={dashboard:'Visão geral',sales:'Vendas',products:'Produtos e estoque',customers:'Clientes',crm:'Clientes para reativar',receivables:'Contas a receber',finance:'Financeiro',reports:'Relatórios',settings:'Configurações',intelligence:'Inteligência comercial'};
+const labels={dashboard:'Visão geral',sales:'Vendas',products:'Produtos e estoque',customers:'Clientes',crm:'Clientes para reativar',reports:'Relatórios',settings:'Configurações',intelligence:'Inteligência comercial'};
 function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('[data-view]').forEach(n=>n.classList.toggle('active',n.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('[data-view]').forEach(n=>n.addEventListener('click',()=>{showView(n.dataset.view);if(n.dataset.view==='sales')renderSaleCustomerOptions();}));
 document.querySelectorAll('[data-go]').forEach(n=>n.addEventListener('click',()=>{showView(n.dataset.go);if(n.dataset.go==='sales')renderSaleCustomerOptions();}));
@@ -162,10 +162,24 @@ $('loginForm').addEventListener('submit',async e=>{
 });
 $('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();});
 async function loadCustomers(){
- const {data,error}=await db.from('clientes').select('id,nome,telefone,email,data_nascimento,observacoes,created_at').order('nome');
- if(error){setStatus('Erro ao carregar clientes');console.error(error);return;}
- customersCache=data||[];renderCustomers();renderSaleCustomerOptions();
+ const {data,error}=await db.from('clientes').select('*').order('nome');
+ if(error){setStatus('Erro ao carregar clientes');console.error('Falha ao consultar clientes:',error);return;}
+ customersCache=data||[];
+ // Lista inicial solicitada: inserir apenas nomes ainda não cadastrados.
+ const initialCustomerNames=['Fernanda Paiaguas','Adrielen dori','Edinair','Milena','Mãe Milena','Laura','Lídia','Jessica','Tio Valter','Kelly','Renata','Éder','Edilaria','Adriellen lora','Dayvi','Paulo mika','Mayara','Alan','Mãe da Milena','Adriellen','Leninha','Dorielen'];
+ const normalizeName=value=>String(value||'').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');
+ const existingNames=new Set(customersCache.map(c=>normalizeName(c.nome)));
+ const missingNames=initialCustomerNames.filter(name=>!existingNames.has(normalizeName(name)));
+ for(const nome of missingNames){
+   const {error:insertError}=await db.from('clientes').insert({nome});
+   if(insertError){console.error('Falha ao cadastrar cliente '+nome+':',insertError);setStatus('Falha ao cadastrar '+nome);}
+ }
+ // Recarrega sempre para refletir inserções feitas agora.
+ const {data:updated,error:reloadError}=await db.from('clientes').select('*').order('nome');
+ if(!reloadError) customersCache=updated||customersCache;
+ renderCustomers();renderSaleCustomerOptions();
 }
+
 function renderSaleCustomerOptions(){
  const select=$('saleCustomerSelect');if(!select)return;
  const previous=select.value;
@@ -190,7 +204,8 @@ function renderProductSuggestions(){
  box.classList.add('open');
 }
 function renderCustomers(){
- const q=($('customerSearch')?.value||'').toLowerCase();const rows=customersCache.filter(c=>(c.nome+' '+(c.telefone||'')).toLowerCase().includes(q));
+ const norm=v=>String(v||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('pt-BR');
+ const q=norm($('customerSearch')?.value||'');const rows=customersCache.filter(c=>norm((c.nome||'')+' '+(c.telefone||'')).includes(q));
  $('customersList').innerHTML=rows.length?rows.map(c=>`<div class="record-card"><div><strong>${esc(c.nome)}</strong><small>${esc(c.telefone||'Sem telefone')} ${c.email?' · '+esc(c.email):''}</small></div><div class="record-actions"><button data-edit-customer="${c.id}">Editar</button><button data-delete-customer="${c.id}">Excluir</button></div></div>`).join(''):'<div class="empty">Nenhum cliente cadastrado.</div>';
 }
 async function loadProducts(){
