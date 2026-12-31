@@ -164,22 +164,8 @@ $('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();});
 async function loadCustomers(){
  const {data,error}=await db.from('clientes').select('id,nome,telefone,email,data_nascimento,observacoes,created_at').order('nome');
  if(error){setStatus('Erro ao carregar clientes');console.error(error);return;}
- customersCache=data||[];
- // Importa a lista inicial uma única vez, criando apenas nomes ainda inexistentes.
- const initialCustomerNames=['Fernanda Paiaguas', 'Adrielen dori', 'Edinair', 'Milena', 'Mãe Milena', 'Laura', 'Lídia', 'Jessica', 'Tio Valter', 'Kelly', 'Renata', 'Éder', 'Edilaria', 'Adriellen lora', 'Dayvi', 'Paulo mika', 'Mayara', 'Alan', 'Mãe da Milena', 'Adriellen', 'Leninha', 'Dorielen'];
- const existingNames=new Set(customersCache.map(c=>String(c.nome||'').trim().toLocaleLowerCase('pt-BR')));
- const missingNames=initialCustomerNames.filter(name=>!existingNames.has(name.trim().toLocaleLowerCase('pt-BR')));
- for(const nome of missingNames){
-   const {error:insertError}=await db.from('clientes').insert({nome});
-   if(insertError){console.error('Falha ao cadastrar cliente '+nome+':',insertError);setStatus('Alguns clientes não foram cadastrados');}
- }
- if(missingNames.length){
-   const {data:updated,error:reloadError}=await db.from('clientes').select('id,nome,telefone,email,data_nascimento,observacoes,created_at').order('nome');
-   if(!reloadError) customersCache=updated||customersCache;
- }
- renderCustomers();renderSaleCustomerOptions();
+ customersCache=data||[];renderCustomers();renderSaleCustomerOptions();
 }
-
 function renderSaleCustomerOptions(){
  const select=$('saleCustomerSelect');if(!select)return;
  const previous=select.value;
