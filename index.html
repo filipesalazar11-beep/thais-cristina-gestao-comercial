@@ -254,7 +254,7 @@ async function finalizeSale(){
  const cost=saleDraftItems.reduce((a,x)=>a+x.qty*x.cost,0);
  const paymentLabel=$('salePaymentMethod')?.value||'À vista';
  const condition=paymentLabel==='À vista'?'a_vista':(paymentLabel==='Pagamento parcial'?'parcial':'a_prazo');
- const status=paymentLabel==='Pagamento parcial'?'parcial':'pendente';
+ const status='concluida';
  const salePayload={
    cliente_id:customerId,
    data_venda:new Date().toISOString(),
